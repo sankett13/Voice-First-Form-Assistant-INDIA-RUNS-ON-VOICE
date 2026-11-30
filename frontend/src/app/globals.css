@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/*
+ * Look: a counter at a government office. Warm paper, dark ink, one saffron highlight,
+ * ruled form sheets. Colours are flat on purpose; there are no gradients or glass.
+ */
+@theme {
+  --color-paper: #f3eee3;
+  --color-paper-deep: #e9e2d2;
+  --color-sheet: #fffdf7;
+  --color-ink: #1c1b17;
+  --color-ink-soft: #5a554b;
+  --color-rule: #d6cdb9;
+  --color-navy: #17315c;
+  --color-navy-deep: #0e2144;
+  --color-saffron: #d9801a;
+  --color-saffron-soft: #fbead0;
+  --color-leaf: #2d6a43;
+  --color-leaf-deep: #214f32;
+  --color-leaf-soft: #deecde;
+  --color-brick: #a3301f;
+  --color-brick-deep: #7f2315;
+  --color-brick-soft: #f6ddd6;
+}
+
+@theme inline {
+  --font-sans: "Noto Sans", "Noto Sans Gujarati", sans-serif;
+}
+
+/* The output is a paper form, so keep a light theme on screen and in print. */
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-saffron);
+  outline-offset: 2px;
+}
+
+@page {
+  margin: 16mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 1rem;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-navy);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-navy-deep);
+}
+.btn-yes {
+  background: var(--color-leaf);
+  color: #fff;
+}
+.btn-yes:hover:not(:disabled) {
+  background: var(--color-leaf-deep);
+}
+.btn-outline {
+  background: var(--color-sheet);
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+.btn-outline:hover:not(:disabled) {
+  background: var(--color-paper-deep);
+}
+.btn-danger {
+  background: var(--color-sheet);
+  border-color: var(--color-brick);
+  color: var(--color-brick);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--color-brick-soft);
+}
+.link-button {
+  color: var(--color-navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-button:hover {
+  color: var(--color-navy-deep);
+}
+
+/* Small caps label used above values */
+.label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+/* Microphone: rings while listening, bars while the applicant speaks */
+.mic-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--color-brick);
+  animation: mic-ring 1.8s ease-out infinite;
+}
+.mic-ring:nth-child(2) {
+  animation-delay: 0.9s;
+}
+@keyframes mic-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.wave-bar {
+  width: 4px;
+  border-radius: 2px;
+  background: var(--color-brick);
+  animation: wave-bar 0.9s ease-in-out infinite;
+}
+.wave-bar:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.wave-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.wave-bar:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.wave-bar:nth-child(5) {
+  animation-delay: 0.6s;
+}
+@keyframes wave-bar {
+  0%,
+  100% {
+    height: 6px;
+  }
+  50% {
+    height: 24px;
+  }
+}
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic-ring,
+  .wave-bar,
+  .spin {
+    animation: none;
+  }
+}

@@ -1,0 +1,13 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      # Optional. The app starts without it; voice input is then off and answers are typed.
+      # To turn voice on, set GROQ_API_KEY in your shell or in a .env file (see .env.example).
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      GROQ_STT_MODEL: "${GROQ_STT_MODEL:-}"
+      GROQ_LLM_MODEL: "${GROQ_LLM_MODEL:-}"
+    restart: unless-stopped

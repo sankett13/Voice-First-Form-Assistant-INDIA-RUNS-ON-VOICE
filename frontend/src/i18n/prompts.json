@@ -1,0 +1,42 @@
+{
+  "askName": {
+    "hi": "नमस्ते! कृपया अपना नाम बोलिए।",
+    "en": "Hello! Please say your name.",
+    "gu": "નમસ્તે! કૃપા કરીને તમારું નામ બોલો."
+  },
+  "confirmLanguage": {
+    "hi": "आपकी भाषा हिन्दी है? हाँ या नहीं बोलिए।",
+    "en": "Is your language English? Please say yes or no.",
+    "gu": "શું તમારી ભાષા ગુજરાતી છે? હા કે ના બોલો."
+  },
+  "chooseForm": {
+    "hi": "आपको कौन सा फ़ॉर्म भरना है? नीचे से एक चुनिए।",
+    "en": "Which form would you like to fill? Please choose one below.",
+    "gu": "તમારે કયું ફોર્મ ભરવું છે? નીચેથી એક પસંદ કરો."
+  },
+  "confirmAnswer": {
+    "hi": "क्या यह सही है? हाँ या नहीं बोलिए।",
+    "en": "Is this correct? Please say yes or no.",
+    "gu": "શું આ સાચું છે? હા કે ના બોલો."
+  },
+  "notUnderstood": {
+    "hi": "माफ़ कीजिए, मुझे समझ नहीं आया। कृपया फिर से बोलिए।",
+    "en": "Sorry, I did not understand. Please say it again.",
+    "gu": "માફ કરશો, મને સમજાયું નહીં. કૃપા કરીને ફરીથી બોલો."
+  },
+  "tryAgain": {
+    "hi": "ठीक है, कृपया फिर से बताइए।",
+    "en": "Okay, please tell me again.",
+    "gu": "ઠીક છે, કૃપા કરીને ફરીથી કહો."
+  },
+  "skipHint": {
+    "hi": "आप जवाब टाइप कर सकते हैं, या इस सवाल को छोड़ सकते हैं।",
+    "en": "You can type your answer, or skip this question.",
+    "gu": "તમે જવાબ ટાઇપ કરી શકો છો, અથવા આ પ્રશ્ન છોડી શકો છો."
+  },
+  "review": {
+    "hi": "कृपया अपने जवाब जाँच लीजिए। कुछ बदलना हो तो बदलें दबाइए, नहीं तो फ़ॉर्म प्रिंट कीजिए।",
+    "en": "Please check your answers. Press change to edit any of them, or print the form.",
+    "gu": "કૃપા કરીને તમારા જવાબ તપાસો. કંઈ બદલવું હોય તો બદલો દબાવો, નહીં તો ફોર્મ પ્રિન્ટ કરો."
+  }
+}

@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables and secrets (the example file stays tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Internal documents and local tooling notes
+*PRD.pdf
+AGENTS.md
+
+# Local databases (for the backend phase)
+*.db
+*.sqlite
+postgres-data/
+
+# Local tooling (not part of the app)
+.claude/
+.agents/
+skills-lock.json
+__pycache__/
+
+# Submitted separately
+*Pitch-Deck.pdf
+*Pitch-Deck.pptx
