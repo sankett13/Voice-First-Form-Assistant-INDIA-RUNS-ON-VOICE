@@ -1,6 +1,6 @@
 # Voice-First Form Assistant
 
-**Speak in your language. Verify by listening. Submit in theirs.**
+**Speak in your language. Verify before it is written. Submit in the form's language.**
 
 A prototype that helps a person fill in a form by speaking in Hindi, English or Gujarati. It detects the language, asks one question at a time in that language, and puts only confirmed answers on the form, shown in the form's own language and as a translation, ready to print or save as a PDF.
 
@@ -24,7 +24,7 @@ Then open http://localhost:3000 (use `localhost`; browsers only allow the microp
 | Answering | Type with the keyboard | Speak, or type |
 | Language | Choose with a button | Detected from your name, or choose with a button |
 
-Without a key, pressing Start shows a "speech-to-text key is not set" message. Typed answers are read by simple rules in the app, with the same checks and confirmation. Type just the answer. Names are converted between Hindi and Gujarati script; English letters are kept as typed. For a choice, type one of the listed options. Amounts work in digits or Hindi words.
+Without a key, pressing Start shows a "speech-to-text key is not set" message. Typed answers are read by simple rules in the app, with the same checks and confirmation. Type just the answer. Names are converted between Hindi and Gujarati script; English letters are kept as typed. For a choice, type one of the listed options. Amounts work in digits or Hindi words. With a key, these rules also read typed answers if the answer-reading service fails; spoken answers cannot be processed then.
 
 ### Turn on voice (optional)
 
@@ -33,7 +33,7 @@ cp .env.example .env     # then replace the GROQ_API_KEY placeholder with your k
 docker compose up --build
 ```
 
-The key is read by the server and never sent to the browser. Never commit `.env`.
+The key is read by the server and never sent to the browser. Never commit `.env`. `.env.example` also lists two optional settings, `GROQ_STT_MODEL` and `GROQ_LLM_MODEL`, to change the models.
 
 Without Docker (Node.js 24):
 
@@ -47,11 +47,13 @@ Checks: `npm test` and `npm run lint` (inside `frontend/`).
 
 ## Browser support
 
-Recording uses `getUserMedia` and `MediaRecorder`, so any current browser should work, including Brave and Firefox. Recognition goes to Groq Whisper first. If Groq cannot be reached, the browser's own recognition (Chrome, Safari) takes over for that language, and the applicant repeats the answer once. It cannot detect a language, so the first step always needs Groq; the language buttons are the way forward if it is down. Brave has no working built-in recognition, so it has no fallback.
+Recording uses `getUserMedia` and `MediaRecorder`, which current browsers generally provide. Recognition goes to Groq Whisper first. If Groq speech-to-text cannot be reached, the browser's own recognition (such as Chrome or Safari) takes over for the chosen language, and the applicant repeats the answer once. It cannot detect a language, so detection needs Groq; the language buttons work without it. Brave has no working built-in recognition, so it has no speech fallback. Reading a spoken answer still needs the Groq language model.
 
 Question audio is pre-recorded MP3, so it plays in every browser and needs no Hindi voice on the device.
 
-This has been type-checked, unit-tested and built, but not yet tried with a real voice, a real Groq key, or in each browser.
+**What has been checked:** unit tests, lint, the type check, a Docker build, and filling all three forms by keyboard without a key in headless Google Chrome.
+
+**Not yet verified:** voice with a real Groq key, and browsers other than Chrome.
 
 ## How it works
 
@@ -91,9 +93,11 @@ frontend/src/app/api/         stt (Whisper), extract (Qwen) and status routes
 frontend/src/engine/          Interview state machine, answer validation, typed-answer rules, yes/no
 frontend/src/forms/           The three form definitions (JSON)
 frontend/src/i18n/            Languages, screen text, spoken prompts
+frontend/src/llm/             Browser-side call to the answer-reading route
+frontend/src/server/          Server-only check for the Groq key
 frontend/src/speech/          Recording, recognition engines, audio playback
 frontend/scripts/             Audio generator
 frontend/public/audio/        Recorded prompts and questions
 docker-compose.yml            Runs the app on port 3000
-.env.example                  Placeholder for the optional key
+.env.example                  Placeholders for the optional settings
 ```
