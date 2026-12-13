@@ -1,13 +1,35 @@
 services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      # Bound to this machine only; put a reverse proxy with HTTPS in front (see README).
+      - "127.0.0.1:4000:4000"
+    environment:
+      PORT: "4000"
+      # The address the browser loads the app from.
+      CORS_ORIGIN: "${CORS_ORIGIN:-http://localhost:3000}"
+      # Optional. Without them the API still runs: speech is off and answers are typed.
+      SARVAM_API_KEY: "${SARVAM_API_KEY:-}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-groq}"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      GROQ_MODEL: "${GROQ_MODEL:-openai/gpt-oss-20b}"
+      GROQ_REASONING_EFFORT: "${GROQ_REASONING_EFFORT:-low}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-gpt-6-luna}"
+      OPENAI_REASONING_EFFORT: "${OPENAI_REASONING_EFFORT:-low}"
+    volumes:
+      # Question audio is saved here the first time it is spoken, so it is kept in the repo.
+      - ./backend/storage/audio:/app/storage/audio
+    restart: unless-stopped
+
   frontend:
     build:
       context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: "${NEXT_PUBLIC_API_URL:-http://localhost:4000}"
     ports:
-      - "3000:3000"
-    environment:
-      # Optional. The app starts without it; voice input is then off and answers are typed.
-      # To turn voice on, set GROQ_API_KEY in your shell or in a .env file (see .env.example).
-      GROQ_API_KEY: "${GROQ_API_KEY:-}"
-      GROQ_STT_MODEL: "${GROQ_STT_MODEL:-}"
-      GROQ_LLM_MODEL: "${GROQ_LLM_MODEL:-}"
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
     restart: unless-stopped

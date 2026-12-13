@@ -1,0 +1,433 @@
+{
+  "formId": "scholarship",
+  "language": "en",
+  "title": "Scholarship application",
+  "sector": "Education",
+  "about": "Financial help for studies",
+  "keywords": [
+    "scholarship",
+    "छात्रवृत्ति",
+    "स्कॉलरशिप",
+    "શિષ્યવૃત્તિ",
+    "સ્કોલરશિપ",
+    "शिष्यवृत्ती",
+    "বৃত্তি",
+    "স্কলারশিপ",
+    "ವಿದ್ಯಾರ್ಥಿವೇತನ",
+    "ಸ್ಕಾಲರ್‌ಶಿಪ್"
+  ],
+  "department": "Education Department",
+  "authority": "State Government",
+  "formNo": "SCH-3",
+  "notice": "Sample layout, not an official form",
+  "documents": [
+    "aadhaar"
+  ],
+  "html": "<article class=\"fs-sheet\" lang=\"en\">\n<header class=\"fs-head\"><svg class=\"fs-seal\" viewBox=\"0 0 64 64\" width=\"52\" height=\"52\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"29\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 3\"/><path d=\"M32 16l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg>\n<div class=\"fs-head-text\"><p class=\"fs-authority\">State Government</p><p class=\"fs-dept\">Education Department</p><h2 class=\"fs-title\">Scholarship application</h2></div>\n<div class=\"fs-photo\">Affix recent passport-size photograph here</div></header>\n<div class=\"fs-meta\"><span class=\"fs-formno\">Form No. SCH-3</span><span class=\"fs-appno\">Application No. <span class=\"fs-line\"></span></span></div>\n<section class=\"fs-section\"><h3 class=\"fs-part\">Part A · Applicant's details</h3><div class=\"fs-grid\"><div class=\"fs-cell fs-c2\" data-cell=\"first_name\"><div class=\"fs-label\"><span class=\"fs-num\">1.</span><span class=\"fs-label-text\">First name</span></div><div class=\"fs-value\" id=\"f-first_name\" data-field=\"first_name\"></div></div><div class=\"fs-cell fs-c2\" data-cell=\"middle_name\"><div class=\"fs-label\"><span class=\"fs-num\">2.</span><span class=\"fs-label-text\">Middle name</span></div><div class=\"fs-value\" id=\"f-middle_name\" data-field=\"middle_name\"></div></div><div class=\"fs-cell fs-c2\" data-cell=\"last_name\"><div class=\"fs-label\"><span class=\"fs-num\">3.</span><span class=\"fs-label-text\">Last name</span></div><div class=\"fs-value\" id=\"f-last_name\" data-field=\"last_name\"></div></div><div class=\"fs-cell fs-c2\" data-cell=\"dob\"><div class=\"fs-label\"><span class=\"fs-num\">4.</span><span class=\"fs-label-text\">Date of birth</span></div><div class=\"fs-value\" id=\"f-dob\" data-field=\"dob\"></div></div><div class=\"fs-cell fs-c4\" data-cell=\"father_name\"><div class=\"fs-label\"><span class=\"fs-num\">5.</span><span class=\"fs-label-text\">Father's / husband's name</span></div><div class=\"fs-value\" id=\"f-father_name\" data-field=\"father_name\"></div></div><div class=\"fs-cell fs-c2\" data-cell=\"gender\"><div class=\"fs-label\"><span class=\"fs-num\">6.</span><span class=\"fs-label-text\">Gender</span></div><div class=\"fs-value\" id=\"f-gender\" data-field=\"gender\"></div></div><div class=\"fs-cell fs-c4\" data-cell=\"mobile\"><div class=\"fs-label\"><span class=\"fs-num\">7.</span><span class=\"fs-label-text\">Mobile number</span></div><div class=\"fs-value fs-boxes\" id=\"f-mobile\" data-field=\"mobile\" data-boxes=\"10\"><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span></div></div><div class=\"fs-cell fs-c6\" data-cell=\"aadhaar\"><div class=\"fs-label\"><span class=\"fs-num\">8.</span><span class=\"fs-label-text\">Aadhaar number</span></div><div class=\"fs-value fs-boxes\" id=\"f-aadhaar\" data-field=\"aadhaar\" data-boxes=\"12\" data-group=\"4\" data-mask=\"1\"><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span></div></div></div></section><section class=\"fs-section\"><h3 class=\"fs-part\">Part B · Address</h3><div class=\"fs-grid\"><div class=\"fs-cell fs-c6\" data-cell=\"address\"><div class=\"fs-label\"><span class=\"fs-num\">9.</span><span class=\"fs-label-text\">Present address</span></div><div class=\"fs-value\" id=\"f-address\" data-field=\"address\"></div></div><div class=\"fs-cell fs-c3\" data-cell=\"district\"><div class=\"fs-label\"><span class=\"fs-num\">10.</span><span class=\"fs-label-text\">District</span></div><div class=\"fs-value\" id=\"f-district\" data-field=\"district\"></div></div><div class=\"fs-cell fs-c3\" data-cell=\"pin\"><div class=\"fs-label\"><span class=\"fs-num\">11.</span><span class=\"fs-label-text\">PIN code</span></div><div class=\"fs-value fs-boxes\" id=\"f-pin\" data-field=\"pin\" data-boxes=\"6\"><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span></div></div></div></section><section class=\"fs-section\"><h3 class=\"fs-part\">Part C · Education details</h3><div class=\"fs-grid\"><div class=\"fs-cell fs-c3\" data-cell=\"course\"><div class=\"fs-label\"><span class=\"fs-num\">12.</span><span class=\"fs-label-text\">Course and year</span></div><div class=\"fs-value\" id=\"f-course\" data-field=\"course\"></div></div><div class=\"fs-cell fs-c3\" data-cell=\"institution\"><div class=\"fs-label\"><span class=\"fs-num\">13.</span><span class=\"fs-label-text\">Name of institution</span></div><div class=\"fs-value\" id=\"f-institution\" data-field=\"institution\"></div></div><div class=\"fs-cell fs-c3\" data-cell=\"annual_income\"><div class=\"fs-label\"><span class=\"fs-num\">14.</span><span class=\"fs-label-text\">Family annual income (₹)</span></div><div class=\"fs-value\" id=\"f-annual_income\" data-field=\"annual_income\" data-prefix=\"₹\"></div></div></div></section>\n<p class=\"fs-declaration\">I declare that the information given above is true to the best of my knowledge. If any information is found to be false, my application may be rejected.</p>\n<div class=\"fs-sign\"><div class=\"fs-sign-left\"><p>Place <span class=\"fs-line\"></span></p><p>Date <span class=\"fs-line\"></span></p></div>\n<div class=\"fs-sign-right\"><div class=\"fs-sign-box\"></div><p>Signature / thumb impression of applicant</p></div></div>\n<div class=\"fs-office\"><p class=\"fs-office-title\">For office use only</p><div class=\"fs-office-grid\"><div>Receipt No.<div class=\"fs-box-line\"></div></div><div>Remarks<div class=\"fs-box-line\"></div></div></div><p class=\"fs-officer\">Signature of verifying officer</p></div>\n<p class=\"fs-notice\">Sample layout, not an official form</p>\n</article>",
+  "fields": [
+    {
+      "id": "first_name",
+      "htmlId": "f-first_name",
+      "type": "person_name",
+      "section": "Part A · Applicant's details",
+      "label": "First name",
+      "question": "Please tell me your full name, the way it is written on your Aadhaar card.",
+      "help": "Say your first name, middle name and last name.",
+      "expectedAnswer": "One part of the applicant's name.",
+      "extraction": {
+        "instructions": "The question collects the whole name, split over the first_name, middle_name and last_name fields: return one entry for every part that was said. In the usual spoken order the first word is the first name, the last word is the last name (surname) and anything between is the middle name. If they say which part is which, or give the surname first, follow that. 'value' is that part in the applicant's language script, 'formValue' the same part transliterated sound by sound into the form language script. When correcting, return every part again.",
+        "examples": [],
+        "edgeCases": [
+          "Titles such as Shri, Smt, Kumari, Mr or Mrs are not part of the name; drop them.",
+          "If the person spells the name letter by letter, join the letters into one name.",
+          "If the answer contains no name (for example 'I do not know'), report unclear."
+        ]
+      },
+      "convert": "transliterate",
+      "required": true,
+      "askGroup": "applicant_name",
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "middle_name",
+      "htmlId": "f-middle_name",
+      "type": "person_name",
+      "section": "Part A · Applicant's details",
+      "label": "Middle name",
+      "question": "Please tell me your full name, the way it is written on your Aadhaar card.",
+      "help": "Say your first name, middle name and last name.",
+      "expectedAnswer": "One part of the applicant's name.",
+      "extraction": {
+        "instructions": "The question collects the whole name, split over the first_name, middle_name and last_name fields: return one entry for every part that was said. In the usual spoken order the first word is the first name, the last word is the last name (surname) and anything between is the middle name. If they say which part is which, or give the surname first, follow that. 'value' is that part in the applicant's language script, 'formValue' the same part transliterated sound by sound into the form language script. When correcting, return every part again.",
+        "examples": [],
+        "edgeCases": [
+          "Titles such as Shri, Smt, Kumari, Mr or Mrs are not part of the name; drop them.",
+          "If the person spells the name letter by letter, join the letters into one name.",
+          "If the answer contains no name (for example 'I do not know'), report unclear."
+        ]
+      },
+      "convert": "transliterate",
+      "required": false,
+      "askGroup": "applicant_name",
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "last_name",
+      "htmlId": "f-last_name",
+      "type": "person_name",
+      "section": "Part A · Applicant's details",
+      "label": "Last name",
+      "question": "Please tell me your full name, the way it is written on your Aadhaar card.",
+      "help": "Say your first name, middle name and last name.",
+      "expectedAnswer": "One part of the applicant's name.",
+      "extraction": {
+        "instructions": "The question collects the whole name, split over the first_name, middle_name and last_name fields: return one entry for every part that was said. In the usual spoken order the first word is the first name, the last word is the last name (surname) and anything between is the middle name. If they say which part is which, or give the surname first, follow that. 'value' is that part in the applicant's language script, 'formValue' the same part transliterated sound by sound into the form language script. When correcting, return every part again.",
+        "examples": [],
+        "edgeCases": [
+          "Titles such as Shri, Smt, Kumari, Mr or Mrs are not part of the name; drop them.",
+          "If the person spells the name letter by letter, join the letters into one name.",
+          "If the answer contains no name (for example 'I do not know'), report unclear."
+        ]
+      },
+      "convert": "transliterate",
+      "required": false,
+      "askGroup": "applicant_name",
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "dob",
+      "htmlId": "f-dob",
+      "type": "date",
+      "section": "Part A · Applicant's details",
+      "label": "Date of birth",
+      "question": "What is your date of birth? You can say it like: fifteenth of August, nineteen eighty-five.",
+      "help": "Say the day, the month and the year.",
+      "expectedAnswer": "A real calendar date in the past: day, month and four-digit year.",
+      "extraction": {
+        "instructions": "'value' is the date as DD/MM/YYYY using ASCII digits (convert spoken numbers, month names and Indian-language numerals (Devanagari, Gujarati, Bengali, Kannada)). If the day, month or year is missing or unclear, report unclear; never guess a part of the date.",
+        "examples": [
+          {
+            "said": "पंद्रह अगस्त उन्नीस सौ पचासी",
+            "value": "15/08/1985"
+          },
+          {
+            "said": "3rd March 1999",
+            "value": "03/03/1999"
+          }
+        ],
+        "edgeCases": [
+          "A two-digit year such as 85 means 1985 for an adult applicant; if that is ambiguous, report unclear.",
+          "'Fifteen eight eighty five' is day 15, month 8, year 1985.",
+          "Dates in the future are not valid; report unclear."
+        ]
+      },
+      "convert": "normalize",
+      "required": true,
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "father_name",
+      "htmlId": "f-father_name",
+      "type": "person_name",
+      "section": "Part A · Applicant's details",
+      "label": "Father's / husband's name",
+      "question": "Now, what is your father's or husband's full name?",
+      "help": "Your father's name, or your husband's name if you are married.",
+      "expectedAnswer": "A person's name: first name, optional middle name, and surname, as the person would say it.",
+      "extraction": {
+        "instructions": "Keep only the name; drop filler such as 'my name is'. Keep every part in the order spoken. 'value' is the name written in the applicant's language script. 'formValue' is the same name transliterated sound by sound into the form language script, keeping every syllable. Never translate the meaning of a name and never invent text.",
+        "examples": [
+          {
+            "said": "मेरे पिता जी का नाम सुरेश कुमार शर्मा है",
+            "value": "सुरेश कुमार शर्मा"
+          }
+        ],
+        "edgeCases": [
+          "Titles such as Shri, Smt, Kumari, Mr or Mrs are not part of the name; drop them.",
+          "If the person spells the name letter by letter, join the letters into one name.",
+          "If the answer contains no name (for example 'I do not know'), report unclear."
+        ]
+      },
+      "convert": "transliterate",
+      "required": true,
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "gender",
+      "htmlId": "f-gender",
+      "type": "choice",
+      "section": "Part A · Applicant's details",
+      "label": "Gender",
+      "question": "What is your gender? Male, female or other?",
+      "help": "Say one of: male, female, other.",
+      "expectedAnswer": "One of the listed options.",
+      "extraction": {
+        "instructions": "Set 'optionId' to the id of the one option the person chose, in any language. If none or several are chosen, report unclear.",
+        "examples": [
+          {
+            "said": "महिला",
+            "value": "female"
+          }
+        ],
+        "edgeCases": [
+          "'Man', 'boy' and 'purush' mean male; 'woman', 'lady' and 'stri' mean female."
+        ]
+      },
+      "convert": "map",
+      "options": [
+        {
+          "id": "male",
+          "label": "Male"
+        },
+        {
+          "id": "female",
+          "label": "Female"
+        },
+        {
+          "id": "other",
+          "label": "Other"
+        }
+      ],
+      "required": true,
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "mobile",
+      "htmlId": "f-mobile",
+      "type": "mobile",
+      "section": "Part A · Applicant's details",
+      "label": "Mobile number",
+      "question": "What is your mobile number? Please say it digit by digit, slowly.",
+      "help": "Say all ten digits.",
+      "expectedAnswer": "A ten-digit Indian mobile number starting with 6, 7, 8 or 9.",
+      "extraction": {
+        "instructions": "'digits' is the number as ASCII digits with no spaces. Convert spoken digit words and Indian-language numerals (Devanagari, Gujarati, Bengali, Kannada). Expand 'double five' to 55 and 'triple seven' to 777. Drop a leading +91 or 0. Never add, drop or guess a digit.",
+        "examples": [
+          {
+            "said": "नौ आठ सात छह पांच चार तीन दो एक शून्य",
+            "value": "9876543210"
+          },
+          {
+            "said": "plus nine one, nine double eight, one two three four five six",
+            "value": "9888123456"
+          }
+        ],
+        "edgeCases": [
+          "If fewer or more than ten digits were said, return exactly what was heard; the checker will reject it."
+        ]
+      },
+      "convert": "normalize",
+      "required": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "aadhaar",
+      "htmlId": "f-aadhaar",
+      "type": "aadhaar",
+      "section": "Part A · Applicant's details",
+      "label": "Aadhaar number",
+      "question": "Please say your twelve-digit Aadhaar number. You can say it four digits at a time.",
+      "help": "Twelve digits, in groups of four.",
+      "expectedAnswer": "A twelve-digit Aadhaar number.",
+      "extraction": {
+        "instructions": "'digits' is the number as 12 ASCII digits with no spaces. Convert spoken digit words and Indian-language numerals (Devanagari, Gujarati, Bengali, Kannada). Never add, drop or guess a digit; if you are unsure of any digit, report unclear.",
+        "examples": [
+          {
+            "said": "चार आठ दो एक, नौ शून्य तीन सात, पांच पांच एक छह",
+            "value": "482190375516"
+          }
+        ],
+        "edgeCases": [
+          "Groups of four may be separated by pauses or the word 'then'; join them in order."
+        ]
+      },
+      "convert": "normalize",
+      "required": true,
+      "fromCard": true,
+      "sensitive": true,
+      "mask": true
+    },
+    {
+      "id": "address",
+      "htmlId": "f-address",
+      "type": "address",
+      "section": "Part B · Address",
+      "label": "Present address",
+      "question": "Where do you live now? Please give the full address: house number, society or street, and area.",
+      "help": "House number, society, area. You can add the district and PIN code.",
+      "expectedAnswer": "A street address: house or flat number, society or street, and locality. The district and PIN code have their own boxes.",
+      "extraction": {
+        "instructions": "Keep the address as spoken; drop filler such as 'I live at'. 'value' is the address in the applicant's language script. 'formValue' is the same address transliterated sound by sound into the form language script. Keep numbers as digits. Address words (Nagar, Society, Chowk, Road, Near, Opposite) are transliterated, never translated. Keep the city or village in the address. Leave out the PIN code and any 'district ...' phrase; they have their own boxes.",
+        "examples": [
+          {
+            "said": "बारह गांधी नगर सोसायटी नवरंगपुरा",
+            "value": "12, गांधी नगर सोसायटी, नवरंगपुरा"
+          }
+        ],
+        "edgeCases": [
+          "If only a city or village is given with no street or area, still accept it.",
+          "Read-outs like 'near the temple' are part of the address."
+        ]
+      },
+      "convert": "transliterate",
+      "required": true,
+      "alsoFills": [
+        "district",
+        "pin"
+      ],
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "district",
+      "htmlId": "f-district",
+      "type": "text",
+      "section": "Part B · Address",
+      "label": "District",
+      "question": "Which district do you live in?",
+      "help": "Say the name of your district.",
+      "expectedAnswer": "The name of an Indian district.",
+      "extraction": {
+        "instructions": "'value' is the district name in the applicant's language script, 'formValue' the same name transliterated sound by sound into the form language script. Never translate it. If they name an area, village or city instead of a district, give the district it lies in when you are sure (it is read back for them to confirm). If you are not sure, use needs_clarification and ask for the district.",
+        "examples": [
+          {
+            "said": "अहमदाबाद",
+            "value": "अहमदाबाद"
+          }
+        ],
+        "edgeCases": [
+          "Drop filler such as 'my district is' or 'district'."
+        ]
+      },
+      "convert": "transliterate",
+      "required": true,
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "pin",
+      "htmlId": "f-pin",
+      "type": "pin",
+      "section": "Part B · Address",
+      "label": "PIN code",
+      "question": "What is your PIN code?",
+      "help": "The six-digit PIN code.",
+      "expectedAnswer": "A six-digit Indian postal PIN code.",
+      "extraction": {
+        "instructions": "'digits' is the PIN as six ASCII digits with no spaces. Convert spoken digit words and numerals. Never add, drop or guess a digit.",
+        "examples": [
+          {
+            "said": "तीन आठ शून्य शून्य शून्य नौ",
+            "value": "380009"
+          }
+        ],
+        "edgeCases": [
+          "If the person says it in groups, such as 'three eight zero, zero zero nine', join the groups."
+        ]
+      },
+      "convert": "normalize",
+      "required": true,
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "course",
+      "htmlId": "f-course",
+      "type": "text",
+      "section": "Part C · Education details",
+      "label": "Course and year",
+      "question": "Which course are you studying, and in which year?",
+      "help": "The course and the year, for example B.Com first year.",
+      "expectedAnswer": "A course name and the year of study.",
+      "extraction": {
+        "instructions": "'value' is the course and year in the applicant's language, 'formValue' the same in the form language. Keep degree abbreviations (B.Com, B.Sc, M.A.) in the form of the target script. Translate the year word (first, second) but keep the course name's sound.",
+        "examples": [
+          {
+            "said": "बी कॉम फर्स्ट ईयर",
+            "value": "बी.कॉम, प्रथम वर्ष"
+          }
+        ],
+        "edgeCases": [
+          "If only the course or only the year is given, report unclear."
+        ]
+      },
+      "convert": "translate",
+      "required": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "institution",
+      "htmlId": "f-institution",
+      "type": "text",
+      "section": "Part C · Education details",
+      "label": "Name of institution",
+      "question": "What is the name of your college or institution?",
+      "help": "The college or university name.",
+      "expectedAnswer": "The name of a school, college or university.",
+      "extraction": {
+        "instructions": "'value' is the institution name in the applicant's language script, 'formValue' the same name transliterated sound by sound into the form language script. Never replace it with a better-known institution.",
+        "examples": [
+          {
+            "said": "गुजरात यूनिवर्सिटी",
+            "value": "गुजरात विश्वविद्यालय"
+          }
+        ],
+        "edgeCases": [
+          "Drop filler such as 'I study at'."
+        ]
+      },
+      "convert": "transliterate",
+      "required": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "annual_income",
+      "htmlId": "f-annual_income",
+      "type": "amount",
+      "section": "Part C · Education details",
+      "label": "Family annual income (₹)",
+      "question": "What is your yearly income? Please say it in rupees.",
+      "help": "Your total income for the whole year, in rupees.",
+      "expectedAnswer": "A yearly amount of money in rupees.",
+      "extraction": {
+        "instructions": "'number' is the amount as a plain number of rupees. Convert lakh, crore, hazaar and 'dedh' (1.5) forms. If the person gives a monthly amount, report unclear and do not multiply it yourself.",
+        "examples": [
+          {
+            "said": "डेढ़ लाख",
+            "value": "150000"
+          },
+          {
+            "said": "two lakh twenty thousand",
+            "value": "220000"
+          }
+        ],
+        "edgeCases": [
+          "'Ek lakh bees hazaar' is 120000.",
+          "If no amount is given, report unclear."
+        ]
+      },
+      "convert": "normalize",
+      "required": true,
+      "sensitive": false,
+      "mask": false
+    }
+  ]
+}

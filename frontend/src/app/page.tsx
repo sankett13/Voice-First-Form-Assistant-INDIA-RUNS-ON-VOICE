@@ -1,5 +1,10 @@
-import { Assistant } from "./interview/assistant";
+import { PageTransition } from "@/components/page-transition";
+import { EntryPage } from "@/features/entry/entry-page";
 
 export default function Home() {
-  return <Assistant />;
+  return (
+    <PageTransition>
+      <EntryPage />
+    </PageTransition>
+  );
 }

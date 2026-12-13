@@ -1,0 +1,401 @@
+/*
+ * Styles for the printed-form HTML held in forms/<formId>/<lang>.json.
+ * This single file is served at /api/forms/styles.css and also embedded in the print document,
+ * so the form looks the same on screen, in the app and on paper.
+ */
+.fs-sheet {
+  --fs-ink: #10121c;
+  --fs-line: rgba(16, 18, 28, 0.4);
+  --fs-active: #3a43c2;
+  --fs-active-bg: #eceefd;
+  --fs-pending: #d9801a;
+  --fs-pending-bg: #fbead0;
+  --fs-done: #2d6a43;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.75rem 1.5rem;
+  background: #fff;
+  color: var(--fs-ink);
+  border: 1px solid rgba(16, 18, 28, 0.15);
+  box-shadow: 0 20px 50px -28px rgba(16, 18, 28, 0.45);
+  font-family: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", "Noto Sans Bengali", "Noto Sans Kannada", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.fs-sheet *,
+.fs-sheet *::before,
+.fs-sheet *::after {
+  box-sizing: border-box;
+}
+.fs-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--fs-ink);
+}
+.fs-seal {
+  flex: none;
+  color: var(--fs-ink);
+}
+.fs-head-text {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.fs-head-text p,
+.fs-head-text h2 {
+  margin: 0;
+}
+.fs-authority {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.fs-dept {
+  margin-top: 0.15rem !important;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.fs-title {
+  margin-top: 0.5rem !important;
+  font-family: "Lora", "Noto Sans Devanagari", "Noto Sans Gujarati", "Noto Sans Bengali", "Noto Sans Kannada", serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+.fs-photo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 4.5rem;
+  padding: 0.25rem;
+  border: 1px dashed rgba(16, 18, 28, 0.5);
+  font-size: 0.5rem;
+  line-height: 1.2;
+  text-align: center;
+  opacity: 0.6;
+}
+.fs-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+.fs-formno {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--fs-line);
+  border-radius: 3px;
+  font-weight: 600;
+}
+.fs-appno {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.fs-line {
+  display: inline-block;
+  width: 6rem;
+  height: 1.25rem;
+  border: 1px solid var(--fs-line);
+  vertical-align: middle;
+}
+.fs-section {
+  margin-top: 1.25rem;
+}
+.fs-part {
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  background: var(--fs-ink);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.fs-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-left: 1px solid var(--fs-line);
+  border-top: 1px solid var(--fs-line);
+}
+.fs-c2 {
+  grid-column: span 2;
+}
+.fs-c3 {
+  grid-column: span 3;
+}
+.fs-c4 {
+  grid-column: span 4;
+}
+.fs-c6 {
+  grid-column: span 6;
+}
+.fs-cell {
+  display: flex;
+  flex-direction: column;
+  min-height: 4.5rem;
+  margin: 0 -1px -1px 0;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--fs-line);
+  background: #fff;
+  transition: background-color 0.5s;
+}
+.fs-cell[data-clickable] {
+  cursor: pointer;
+}
+.fs-cell[data-clickable]:hover {
+  background: #fcfcfb;
+}
+/* A box that holds a confirmed answer is coloured, so it never looks empty. */
+.fs-cell[data-state="done"],
+.fs-cell[data-state="done"][data-clickable]:hover {
+  background: color-mix(in srgb, var(--fs-done) 11%, #fff);
+}
+.fs-cell[data-state="active"] {
+  position: relative;
+  z-index: 1;
+  background: var(--fs-active-bg);
+  box-shadow: inset 0 0 0 2px var(--fs-active);
+}
+.fs-cell[data-state="pending"] {
+  position: relative;
+  z-index: 1;
+  background: var(--fs-pending-bg);
+  box-shadow: inset 0 0 0 2px var(--fs-pending);
+}
+.fs-label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.2;
+  opacity: 0.75;
+}
+.fs-num {
+  font-variant-numeric: tabular-nums;
+}
+.fs-cell[data-state="done"] .fs-label::after {
+  content: "✓";
+  margin-left: auto;
+  color: var(--fs-done);
+  font-weight: 700;
+}
+.fs-cell[data-state="pending"] .fs-label::after {
+  content: "?";
+  margin-left: auto;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--fs-pending);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+.fs-value {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-height: 2rem;
+  margin-top: 0.375rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.fs-value[data-prefix]:not(:empty)::before {
+  content: attr(data-prefix) " ";
+  white-space: pre;
+}
+.fs-cell[data-state="pending"] .fs-value {
+  font-style: italic;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.fs-value[data-filled] > .fs-text {
+  animation: fs-fill-in 0.7s ease-out;
+}
+.fs-cell[data-state="active"] .fs-value:empty::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  background: var(--fs-active);
+  animation: fs-caret 1s steps(1) infinite;
+}
+.fs-boxes {
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  align-content: center;
+}
+.fs-box {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.75rem;
+  margin-left: -1px;
+  border: 1px solid rgba(16, 18, 28, 0.5);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.fs-box:first-child {
+  margin-left: 0;
+}
+.fs-box[data-gap] {
+  margin-left: 0.5rem;
+}
+.fs-declaration {
+  margin: 1.5rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+.fs-sign {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+.fs-sign p {
+  margin: 0.75rem 0 0;
+}
+.fs-sign .fs-line {
+  height: 1px;
+  width: 7rem;
+  border: 0;
+  background: rgba(16, 18, 28, 0.5);
+}
+.fs-sign-right {
+  text-align: center;
+}
+.fs-sign-box {
+  height: 3rem;
+  border-bottom: 1px solid rgba(16, 18, 28, 0.5);
+}
+.fs-office {
+  margin-top: 1.5rem;
+  padding: 0.75rem;
+  border: 1px dashed var(--fs-line);
+  font-size: 0.7rem;
+  opacity: 0.65;
+}
+.fs-office-title {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.fs-office-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.fs-box-line {
+  height: 1.25rem;
+  margin-top: 0.25rem;
+  border: 1px solid rgba(16, 18, 28, 0.3);
+}
+.fs-officer {
+  margin: 0.75rem 0 0;
+  text-align: right;
+}
+.fs-notice {
+  margin: 1rem 0 0;
+  font-size: 0.65rem;
+  text-align: center;
+  color: #a3301f;
+}
+@keyframes fs-fill-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    background: rgba(58, 67, 194, 0.18);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    background: transparent;
+  }
+}
+@keyframes fs-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-value[data-filled] > .fs-text,
+  .fs-cell[data-state="active"] .fs-value:empty::after {
+    animation: none;
+  }
+}
+@media print {
+  .fs-sheet {
+    max-width: none;
+    border: 0;
+    box-shadow: none;
+    /* Print the black part bars and other fills as they look on screen. */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* Slightly tighter on paper, so a whole form fits one A4 page where it can. */
+  .fs-sheet {
+    padding: 0.5rem 0.75rem 0.75rem;
+  }
+  .fs-section {
+    margin-top: 0.875rem;
+  }
+  .fs-cell {
+    min-height: 3.4rem;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+  }
+  .fs-value {
+    margin-top: 0.25rem;
+  }
+  .fs-declaration,
+  .fs-sign,
+  .fs-office {
+    margin-top: 1rem;
+  }
+  .fs-cell,
+  .fs-cell[data-state] {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  .fs-cell .fs-label::after {
+    content: none !important;
+  }
+
+  /* Page breaks: a block that would be cut moves to the next page whole. */
+  .fs-head,
+  .fs-meta,
+  .fs-cell,
+  .fs-declaration,
+  .fs-sign,
+  .fs-office,
+  .fs-notice {
+    break-inside: avoid;
+  }
+  /* A part's heading never ends a page; it goes with its fields. */
+  .fs-part {
+    break-after: avoid;
+  }
+  /* The declaration is signed below it, so the two stay on one page. */
+  .fs-declaration {
+    break-after: avoid;
+  }
+  /* The "sample" notice stays with the office box above it. */
+  .fs-notice {
+    break-before: avoid;
+  }
+}

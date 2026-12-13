@@ -1,86 +1,44 @@
-/** Every piece of screen text, in each language. Spoken prompts live in prompts.json. */
+/** Screen text shared by the pages, in each language. Spoken prompts live on the backend. */
 import type { Lang } from "./languages";
-import prompts from "./prompts.json";
 
 export interface Strings {
-  chooseLanguage: string;
-  listeningForName: string;
   heardName: string;
+  /** "Is your language X?", about this language. */
   languageIs: string;
   yes: string;
   no: string;
-  questionOf: (index: number, total: number) => string;
-  review: string;
   restart: string;
-  heard: string;
-  understood: string;
-  confirmQuestion: string;
-  skip: string;
-  keepPrevious: string;
-  typeInstead: string;
-  send: string;
   speak: string;
   stop: string;
-  replay: string;
   speaking: string;
   starting: string;
   listening: string;
   understanding: string;
-  typed: string;
-  incomplete: string;
-  change: string;
-  print: string;
-  notSubmitted: string;
-  originalForm: string;
-  translatedForm: string;
-  waitingForYes: string;
-  answerGoesHere: string;
-  translationTab: string;
   steps: [string, string, string, string];
   micErrors: Record<string, string>;
   llmError: string;
-  /** Shown when no speech key is set. */
-  keyNotSet: string;
-  pickLanguage: string;
-  typeAnswer: string;
-  typedNotUnderstood: string;
+  stepForm: string;
+  pickForm: string;
+  formVoiceHint: string;
+  writtenIn: (language: string) => string;
+  changeLanguage: string;
+  change: string;
+  fillThis: string;
 }
 
 export const STRINGS: Record<Lang, Strings> = {
   hi: {
-    chooseLanguage: "या अपनी भाषा चुनिए",
-    listeningForName: "अपना नाम बोलिए, हम आपकी भाषा पहचानेंगे।",
     heardName: "आपने कहा",
     languageIs: "आपकी भाषा हिन्दी है?",
     yes: "हाँ",
     no: "नहीं",
-    questionOf: (index, total) => `सवाल ${index} / ${total}`,
-    review: "जाँच",
     restart: "नया शुरू करें",
-    heard: "आपने कहा",
-    understood: "हमने समझा",
-    confirmQuestion: "क्या यह सही है?",
-    skip: "यह सवाल छोड़ें (अधूरा रहेगा)",
-    keepPrevious: "पुराना जवाब रहने दें",
-    typeInstead: "आवाज़ काम न करे तो टाइप करें",
-    send: "भेजें",
     speak: "बोलने के लिए दबाइए",
     stop: "रोकें",
-    replay: "सवाल फिर सुनें",
     speaking: "सवाल सुनिए…",
     starting: "माइक चालू हो रहा है…",
     listening: "सुन रहे हैं, अब बोलिए",
     understanding: "समझ रहे हैं…",
-    typed: "टाइप किया",
-    incomplete: "अधूरा",
-    change: "बदलें",
-    print: "प्रिंट करें / PDF सेव करें",
-    notSubmitted: "फ़ॉर्म प्रिंट करके हस्ताक्षर कीजिए और काउंटर पर दीजिए। यह कहीं जमा नहीं हुआ है।",
-    originalForm: "मूल फ़ॉर्म",
-    translatedForm: "आपकी भाषा में अनुवाद",
-    waitingForYes: "आपकी “हाँ” का इंतज़ार",
-    answerGoesHere: "आपका जवाब यहाँ आएगा",
-    translationTab: "आपकी भाषा",
     steps: ["भाषा", "फ़ॉर्म", "सवाल", "जाँच"],
     micErrors: {
       "no-speech": "आवाज़ सुनाई नहीं दी। माइक दबाकर फिर बोलिए।",
@@ -93,45 +51,26 @@ export const STRINGS: Record<Lang, Strings> = {
       unknown: "कुछ गड़बड़ हुई। फिर से कोशिश कीजिए।",
     },
     llmError: "जवाब समझने वाली सेवा से संपर्क नहीं हुआ। फिर से कोशिश कीजिए।",
-    keyNotSet: "आवाज़ पहचान (speech-to-text) की key सेट नहीं है। आप कीबोर्ड से टाइप करके जवाब दे सकते हैं।",
-    pickLanguage: "अपनी भाषा चुनिए।",
-    typeAnswer: "अपना जवाब यहाँ टाइप कीजिए (सिर्फ़ जवाब)",
-    typedNotUnderstood: "यह जवाब समझ नहीं आया। सिर्फ़ जवाब टाइप कीजिए। विकल्प वाले सवाल में कोई एक विकल्प लिखिए।",
+    stepForm: "चरण 2 / 4 · फ़ॉर्म",
+    pickForm: "आपको कौन सा फ़ॉर्म भरना है?",
+    formVoiceHint: "फ़ॉर्म का नाम बोलिए, या “पहला”, “दूसरा”, “तीसरा” कहिए।",
+    writtenIn: (language) => `फ़ॉर्म की भाषा: ${language}`,
+    changeLanguage: "भाषा बदलें",
+    change: "बदलें",
+    fillThis: "यह फ़ॉर्म भरें",
   },
   en: {
-    chooseLanguage: "Or choose your language",
-    listeningForName: "Say your name and we will detect your language.",
     heardName: "You said",
     languageIs: "Is your language English?",
     yes: "Yes",
     no: "No",
-    questionOf: (index, total) => `Question ${index} / ${total}`,
-    review: "Review",
     restart: "Start over",
-    heard: "Heard",
-    understood: "Understood",
-    confirmQuestion: "Is this correct?",
-    skip: "Skip this question (it will stay incomplete)",
-    keepPrevious: "Keep the previous answer",
-    typeInstead: "Type instead if the voice does not work",
-    send: "Send",
     speak: "Tap to speak",
     stop: "Stop",
-    replay: "Hear the question again",
     speaking: "Listen to the question…",
     starting: "Starting the microphone…",
     listening: "Listening, please speak now",
     understanding: "Understanding…",
-    typed: "typed",
-    incomplete: "Incomplete",
-    change: "Change",
-    print: "Print / Save as PDF",
-    notSubmitted: "Print the form, sign it and hand it over at the counter. It has not been submitted anywhere.",
-    originalForm: "Original form",
-    translatedForm: "Translation in your language",
-    waitingForYes: "Waiting for your “yes”",
-    answerGoesHere: "Your answer will appear here",
-    translationTab: "Your language",
     steps: ["Language", "Form", "Questions", "Review"],
     micErrors: {
       "no-speech": "No speech was heard. Press the microphone and try again.",
@@ -144,45 +83,26 @@ export const STRINGS: Record<Lang, Strings> = {
       unknown: "Something went wrong. Please try again.",
     },
     llmError: "The answer-reading service could not be reached. Please try again.",
-    keyNotSet: "The speech-to-text key is not set. You can still answer by typing with your keyboard.",
-    pickLanguage: "Choose your language.",
-    typeAnswer: "Type your answer here (just the answer)",
-    typedNotUnderstood: "That answer could not be read. Type just the answer. If the question lists options, type one of them.",
+    stepForm: "Step 2 of 4 · Form",
+    pickForm: "Which form do you want to fill?",
+    formVoiceHint: "Say the form’s name, or “first”, “second”, “third”.",
+    writtenIn: (language) => `Form language: ${language}`,
+    changeLanguage: "Change language",
+    change: "Change",
+    fillThis: "Fill this form",
   },
   gu: {
-    chooseLanguage: "અથવા તમારી ભાષા પસંદ કરો",
-    listeningForName: "તમારું નામ બોલો, અમે તમારી ભાષા ઓળખીશું.",
     heardName: "તમે કહ્યું",
     languageIs: "શું તમારી ભાષા ગુજરાતી છે?",
     yes: "હા",
     no: "ના",
-    questionOf: (index, total) => `પ્રશ્ન ${index} / ${total}`,
-    review: "તપાસ",
     restart: "ફરી શરૂ કરો",
-    heard: "તમે કહ્યું",
-    understood: "અમે સમજ્યા",
-    confirmQuestion: "શું આ સાચું છે?",
-    skip: "આ પ્રશ્ન છોડો (અધૂરો રહેશે)",
-    keepPrevious: "જૂનો જવાબ રહેવા દો",
-    typeInstead: "અવાજ ન ચાલે તો ટાઇપ કરો",
-    send: "મોકલો",
     speak: "બોલવા માટે દબાવો",
     stop: "રોકો",
-    replay: "પ્રશ્ન ફરી સાંભળો",
     speaking: "પ્રશ્ન સાંભળો…",
     starting: "માઇક ચાલુ થઈ રહ્યું છે…",
     listening: "સાંભળી રહ્યા છીએ, હવે બોલો",
     understanding: "સમજી રહ્યા છીએ…",
-    typed: "ટાઇપ કર્યું",
-    incomplete: "અધૂરું",
-    change: "બદલો",
-    print: "પ્રિન્ટ કરો / PDF સાચવો",
-    notSubmitted: "ફોર્મ પ્રિન્ટ કરો, સહી કરો અને કાઉન્ટર પર આપો. તે ક્યાંય જમા થયું નથી.",
-    originalForm: "મૂળ ફોર્મ",
-    translatedForm: "તમારી ભાષામાં અનુવાદ",
-    waitingForYes: "તમારી “હા” ની રાહ",
-    answerGoesHere: "તમારો જવાબ અહીં આવશે",
-    translationTab: "તમારી ભાષા",
     steps: ["ભાષા", "ફોર્મ", "પ્રશ્નો", "તપાસ"],
     micErrors: {
       "no-speech": "અવાજ સંભળાયો નહીં. માઇક દબાવીને ફરી બોલો.",
@@ -195,14 +115,108 @@ export const STRINGS: Record<Lang, Strings> = {
       unknown: "કંઈક ખોટું થયું. ફરી પ્રયાસ કરો.",
     },
     llmError: "જવાબ સમજતી સેવા સાથે સંપર્ક થયો નહીં. ફરી પ્રયાસ કરો.",
-    keyNotSet: "અવાજ ઓળખ (speech-to-text) ની key સેટ નથી. તમે કીબોર્ડથી ટાઇપ કરીને જવાબ આપી શકો છો.",
-    pickLanguage: "તમારી ભાષા પસંદ કરો.",
-    typeAnswer: "તમારો જવાબ અહીં ટાઇપ કરો (ફક્ત જવાબ)",
-    typedNotUnderstood: "આ જવાબ સમજાયો નહીં. ફક્ત જવાબ ટાઇપ કરો. વિકલ્પવાળા પ્રશ્નમાં કોઈ એક વિકલ્પ લખો.",
+    stepForm: "પગલું 2 / 4 · ફોર્મ",
+    pickForm: "તમારે કયું ફોર્મ ભરવું છે?",
+    formVoiceHint: "ફોર્મનું નામ બોલો, અથવા “પહેલું”, “બીજું”, “ત્રીજું” કહો.",
+    writtenIn: (language) => `ફોર્મની ભાષા: ${language}`,
+    changeLanguage: "ભાષા બદલો",
+    change: "બદલો",
+    fillThis: "આ ફોર્મ ભરો",
+  },
+  mr: {
+    heardName: "तुम्ही म्हणालात",
+    languageIs: "तुमची भाषा मराठी आहे का?",
+    yes: "होय",
+    no: "नाही",
+    restart: "पुन्हा सुरू करा",
+    speak: "बोलण्यासाठी दाबा",
+    stop: "थांबवा",
+    speaking: "प्रश्न ऐका…",
+    starting: "माइक सुरू होत आहे…",
+    listening: "ऐकत आहोत, आता बोला",
+    understanding: "समजून घेत आहोत…",
+    steps: ["भाषा", "फॉर्म", "प्रश्न", "तपासणी"],
+    micErrors: {
+      "no-speech": "आवाज ऐकू आला नाही. माइक दाबून पुन्हा बोला.",
+      "not-allowed": "कृपया माइकची परवानगी द्या.",
+      "audio-capture": "माइक सापडला नाही.",
+      network: "आवाज ओळख सेवेशी संपर्क झाला नाही. तुम्ही टाइप करू शकता.",
+      "service-not-allowed": "आवाज ओळख सुरू नाही. तुम्ही टाइप करू शकता.",
+      "language-not-supported": "या ब्राउझरमध्ये ही भाषा चालत नाही. तुम्ही टाइप करू शकता.",
+      unsupported: "या ब्राउझरमध्ये माइक उपलब्ध नाही. localhost:3000 उघडा.",
+      unknown: "काहीतरी चुकले. पुन्हा प्रयत्न करा.",
+    },
+    llmError: "उत्तर समजणाऱ्या सेवेशी संपर्क झाला नाही. पुन्हा प्रयत्न करा.",
+    stepForm: "पायरी 2 / 4 · फॉर्म",
+    pickForm: "तुम्हाला कोणता फॉर्म भरायचा आहे?",
+    formVoiceHint: "फॉर्मचे नाव सांगा, किंवा “पहिला”, “दुसरा”, “तिसरा” म्हणा.",
+    writtenIn: (language) => `फॉर्मची भाषा: ${language}`,
+    changeLanguage: "भाषा बदला",
+    change: "बदला",
+    fillThis: "हा फॉर्म भरा",
+  },
+  bn: {
+    heardName: "আপনি বললেন",
+    languageIs: "আপনার ভাষা কি বাংলা?",
+    yes: "হ্যাঁ",
+    no: "না",
+    restart: "আবার শুরু করুন",
+    speak: "বলতে চাপুন",
+    stop: "থামান",
+    speaking: "প্রশ্নটি শুনুন…",
+    starting: "মাইক চালু হচ্ছে…",
+    listening: "শুনছি, এখন বলুন",
+    understanding: "বোঝার চেষ্টা করছি…",
+    steps: ["ভাষা", "ফর্ম", "প্রশ্ন", "যাচাই"],
+    micErrors: {
+      "no-speech": "কোনো শব্দ শোনা যায়নি। মাইক চেপে আবার বলুন।",
+      "not-allowed": "অনুগ্রহ করে মাইকের অনুমতি দিন।",
+      "audio-capture": "মাইক পাওয়া যায়নি।",
+      network: "ভয়েস চেনার পরিষেবার সঙ্গে যোগাযোগ করা যায়নি। আপনি টাইপ করতে পারেন।",
+      "service-not-allowed": "ভয়েস চেনা চালু নেই। আপনি টাইপ করতে পারেন।",
+      "language-not-supported": "এই ব্রাউজারে এই ভাষা চলে না। আপনি টাইপ করতে পারেন।",
+      unsupported: "এই ব্রাউজারে মাইক পাওয়া যাচ্ছে না। localhost:3000 খুলুন।",
+      unknown: "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।",
+    },
+    llmError: "উত্তর বোঝার পরিষেবার সঙ্গে যোগাযোগ করা যায়নি। আবার চেষ্টা করুন।",
+    stepForm: "ধাপ 2 / 4 · ফর্ম",
+    pickForm: "আপনি কোন ফর্ম পূরণ করতে চান?",
+    formVoiceHint: "ফর্মের নাম বলুন, অথবা “প্রথম”, “দ্বিতীয়”, “তৃতীয়” বলুন।",
+    writtenIn: (language) => `ফর্মের ভাষা: ${language}`,
+    changeLanguage: "ভাষা বদলান",
+    change: "বদলান",
+    fillThis: "এই ফর্ম পূরণ করুন",
+  },
+  kn: {
+    heardName: "ನೀವು ಹೇಳಿದ್ದು",
+    languageIs: "ನಿಮ್ಮ ಭಾಷೆ ಕನ್ನಡವೇ?",
+    yes: "ಹೌದು",
+    no: "ಇಲ್ಲ",
+    restart: "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
+    speak: "ಮಾತನಾಡಲು ಒತ್ತಿ",
+    stop: "ನಿಲ್ಲಿಸಿ",
+    speaking: "ಪ್ರಶ್ನೆಯನ್ನು ಆಲಿಸಿ…",
+    starting: "ಮೈಕ್ ಆರಂಭವಾಗುತ್ತಿದೆ…",
+    listening: "ಕೇಳುತ್ತಿದ್ದೇವೆ, ಈಗ ಮಾತನಾಡಿ",
+    understanding: "ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತಿದ್ದೇವೆ…",
+    steps: ["ಭಾಷೆ", "ಫಾರ್ಮ್", "ಪ್ರಶ್ನೆಗಳು", "ಪರಿಶೀಲನೆ"],
+    micErrors: {
+      "no-speech": "ಧ್ವನಿ ಕೇಳಿಸಲಿಲ್ಲ. ಮೈಕ್ ಒತ್ತಿ ಮತ್ತೆ ಮಾತನಾಡಿ.",
+      "not-allowed": "ದಯವಿಟ್ಟು ಮೈಕ್ ಅನುಮತಿ ನೀಡಿ.",
+      "audio-capture": "ಮೈಕ್ ಸಿಗಲಿಲ್ಲ.",
+      network: "ಧ್ವನಿ ಗುರುತಿಸುವ ಸೇವೆಯನ್ನು ತಲುಪಲಾಗಲಿಲ್ಲ. ನೀವು ಟೈಪ್ ಮಾಡಬಹುದು.",
+      "service-not-allowed": "ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಆನ್ ಆಗಿಲ್ಲ. ನೀವು ಟೈಪ್ ಮಾಡಬಹುದು.",
+      "language-not-supported": "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಈ ಭಾಷೆ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ. ನೀವು ಟೈಪ್ ಮಾಡಬಹುದು.",
+      unsupported: "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮೈಕ್ ಲಭ್ಯವಿಲ್ಲ. localhost:3000 ತೆರೆಯಿರಿ.",
+      unknown: "ಏನೋ ತಪ್ಪಾಯಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    },
+    llmError: "ಉತ್ತರ ಓದುವ ಸೇವೆಯನ್ನು ತಲುಪಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    stepForm: "ಹಂತ 2 / 4 · ಫಾರ್ಮ್",
+    pickForm: "ನೀವು ಯಾವ ಫಾರ್ಮ್ ತುಂಬಲು ಬಯಸುತ್ತೀರಿ?",
+    formVoiceHint: "ಫಾರ್ಮ್‌ನ ಹೆಸರು ಹೇಳಿ, ಅಥವಾ “ಮೊದಲನೆಯದು”, “ಎರಡನೆಯದು”, “ಮೂರನೆಯದು” ಎನ್ನಿ.",
+    writtenIn: (language) => `ಫಾರ್ಮ್‌ನ ಭಾಷೆ: ${language}`,
+    changeLanguage: "ಭಾಷೆ ಬದಲಿಸಿ",
+    change: "ಬದಲಿಸಿ",
+    fillThis: "ಈ ಫಾರ್ಮ್ ತುಂಬಿ",
   },
 };
-
-/** The text of a spoken prompt, which is also shown on screen. */
-export function promptText(key: keyof typeof prompts, lang: Lang): string {
-  return prompts[key][lang];
-}

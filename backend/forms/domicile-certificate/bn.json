@@ -1,0 +1,377 @@
+{
+  "formId": "domicile-certificate",
+  "language": "bn",
+  "title": "বাসস্থান সনদের আবেদন",
+  "sector": "সরকারি",
+  "about": "আপনি কোথায় থাকেন তার প্রমাণ",
+  "keywords": [
+    "domicile",
+    "residence",
+    "resident",
+    "निवास",
+    "निवासी",
+    "रहेठाण",
+    "રહેઠાણ",
+    "अधिवास",
+    "रहिवासी",
+    "বাসস্থান",
+    "আবাসিক",
+    "ವಾಸಸ್ಥಳ",
+    "ನಿವಾಸ"
+  ],
+  "department": "রাজস্ব বিভাগ",
+  "authority": "রাজ্য সরকার",
+  "formNo": "12-A",
+  "notice": "নমুনা: এটি সরকারি ফর্ম নয়",
+  "documents": [
+    "aadhaar"
+  ],
+  "html": "<article class=\"fs-sheet\" lang=\"bn\">\n<header class=\"fs-head\"><svg class=\"fs-seal\" viewBox=\"0 0 64 64\" width=\"52\" height=\"52\" aria-hidden=\"true\"><circle cx=\"32\" cy=\"32\" r=\"29\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 3\"/><path d=\"M32 16l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg>\n<div class=\"fs-head-text\"><p class=\"fs-authority\">রাজ্য সরকার</p><p class=\"fs-dept\">রাজস্ব বিভাগ</p><h2 class=\"fs-title\">বাসস্থান সনদের আবেদন</h2></div>\n<div class=\"fs-photo\">সাম্প্রতিক পাসপোর্ট সাইজের ছবি এখানে লাগান</div></header>\n<div class=\"fs-meta\"><span class=\"fs-formno\">ফর্ম নং 12-A</span><span class=\"fs-appno\">আবেদন নম্বর <span class=\"fs-line\"></span></span></div>\n<section class=\"fs-section\"><h3 class=\"fs-part\">অংশ ক · আবেদনকারীর বিবরণ</h3><div class=\"fs-grid\"><div class=\"fs-cell fs-c4\" data-cell=\"applicant_name\"><div class=\"fs-label\"><span class=\"fs-num\">1.</span><span class=\"fs-label-text\">আবেদনকারীর পুরো নাম</span></div><div class=\"fs-value\" id=\"f-applicant_name\" data-field=\"applicant_name\"></div></div><div class=\"fs-cell fs-c2\" data-cell=\"dob\"><div class=\"fs-label\"><span class=\"fs-num\">2.</span><span class=\"fs-label-text\">জন্মতারিখ</span></div><div class=\"fs-value\" id=\"f-dob\" data-field=\"dob\"></div></div><div class=\"fs-cell fs-c4\" data-cell=\"father_name\"><div class=\"fs-label\"><span class=\"fs-num\">3.</span><span class=\"fs-label-text\">পিতা / স্বামীর নাম</span></div><div class=\"fs-value\" id=\"f-father_name\" data-field=\"father_name\"></div></div><div class=\"fs-cell fs-c2\" data-cell=\"gender\"><div class=\"fs-label\"><span class=\"fs-num\">4.</span><span class=\"fs-label-text\">লিঙ্গ</span></div><div class=\"fs-value\" id=\"f-gender\" data-field=\"gender\"></div></div><div class=\"fs-cell fs-c4\" data-cell=\"mobile\"><div class=\"fs-label\"><span class=\"fs-num\">5.</span><span class=\"fs-label-text\">মোবাইল নম্বর</span></div><div class=\"fs-value fs-boxes\" id=\"f-mobile\" data-field=\"mobile\" data-boxes=\"10\"><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span></div></div><div class=\"fs-cell fs-c6\" data-cell=\"aadhaar\"><div class=\"fs-label\"><span class=\"fs-num\">6.</span><span class=\"fs-label-text\">আধার নম্বর</span></div><div class=\"fs-value fs-boxes\" id=\"f-aadhaar\" data-field=\"aadhaar\" data-boxes=\"12\" data-group=\"4\" data-mask=\"1\"><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span></div></div></div></section><section class=\"fs-section\"><h3 class=\"fs-part\">অংশ খ · ঠিকানা</h3><div class=\"fs-grid\"><div class=\"fs-cell fs-c6\" data-cell=\"address\"><div class=\"fs-label\"><span class=\"fs-num\">7.</span><span class=\"fs-label-text\">বর্তমান ঠিকানা</span></div><div class=\"fs-value\" id=\"f-address\" data-field=\"address\"></div></div><div class=\"fs-cell fs-c3\" data-cell=\"district\"><div class=\"fs-label\"><span class=\"fs-num\">8.</span><span class=\"fs-label-text\">জেলা</span></div><div class=\"fs-value\" id=\"f-district\" data-field=\"district\"></div></div><div class=\"fs-cell fs-c3\" data-cell=\"pin\"><div class=\"fs-label\"><span class=\"fs-num\">9.</span><span class=\"fs-label-text\">পিন কোড</span></div><div class=\"fs-value fs-boxes\" id=\"f-pin\" data-field=\"pin\" data-boxes=\"6\"><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span><span class=\"fs-box\"></span></div></div></div></section><section class=\"fs-section\"><h3 class=\"fs-part\">অংশ গ · আবেদনের বিবরণ</h3><div class=\"fs-grid\"><div class=\"fs-cell fs-c3\" data-cell=\"years\"><div class=\"fs-label\"><span class=\"fs-num\">10.</span><span class=\"fs-label-text\">এই ঠিকানায় বসবাস (বছর)</span></div><div class=\"fs-value\" id=\"f-years\" data-field=\"years\"></div></div><div class=\"fs-cell fs-c3\" data-cell=\"purpose\"><div class=\"fs-label\"><span class=\"fs-num\">11.</span><span class=\"fs-label-text\">সনদের উদ্দেশ্য</span></div><div class=\"fs-value\" id=\"f-purpose\" data-field=\"purpose\"></div></div></div></section>\n<p class=\"fs-declaration\">আমি ঘোষণা করছি যে উপরে দেওয়া সমস্ত তথ্য আমার জানা মতে সত্য। কোনো তথ্য মিথ্যা প্রমাণিত হলে আমার আবেদন বাতিল হতে পারে।</p>\n<div class=\"fs-sign\"><div class=\"fs-sign-left\"><p>স্থান <span class=\"fs-line\"></span></p><p>তারিখ <span class=\"fs-line\"></span></p></div>\n<div class=\"fs-sign-right\"><div class=\"fs-sign-box\"></div><p>আবেদনকারীর স্বাক্ষর / টিপসই</p></div></div>\n<div class=\"fs-office\"><p class=\"fs-office-title\">শুধুমাত্র অফিসের ব্যবহারের জন্য</p><div class=\"fs-office-grid\"><div>প্রাপ্তি নম্বর<div class=\"fs-box-line\"></div></div><div>মন্তব্য<div class=\"fs-box-line\"></div></div></div><p class=\"fs-officer\">যাচাইকারী কর্মকর্তার স্বাক্ষর</p></div>\n<p class=\"fs-notice\">নমুনা: এটি সরকারি ফর্ম নয়</p>\n</article>",
+  "fields": [
+    {
+      "id": "applicant_name",
+      "htmlId": "f-applicant_name",
+      "type": "person_name",
+      "section": "Part A · Applicant's details",
+      "label": "আবেদনকারীর পুরো নাম",
+      "question": "অনুগ্রহ করে আপনার পুরো নাম বলুন, যেভাবে আপনার আধার কার্ডে লেখা আছে।",
+      "help": "আধার কার্ডে যেমন আছে তেমন নাম বলুন।",
+      "expectedAnswer": "A person's name: first name, optional middle name, and surname, as the person would say it.",
+      "extraction": {
+        "instructions": "Keep only the name; drop filler such as 'my name is'. Keep every part in the order spoken. 'value' is the name written in the applicant's language script. 'formValue' is the same name transliterated sound by sound into the form language script, keeping every syllable. Never translate the meaning of a name and never invent text.",
+        "examples": [
+          {
+            "said": "मेरा नाम रमेश कुमार शर्मा है",
+            "value": "रमेश कुमार शर्मा"
+          },
+          {
+            "said": "my name is Hitesh Patel",
+            "value": "Hitesh Patel"
+          }
+        ],
+        "edgeCases": [
+          "Titles such as Shri, Smt, Kumari, Mr or Mrs are not part of the name; drop them.",
+          "If the person spells the name letter by letter, join the letters into one name.",
+          "If the answer contains no name (for example 'I do not know'), report unclear."
+        ]
+      },
+      "convert": "transliterate",
+      "required": true,
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "dob",
+      "htmlId": "f-dob",
+      "type": "date",
+      "section": "Part A · Applicant's details",
+      "label": "জন্মতারিখ",
+      "question": "আপনার জন্মতারিখ কত? এভাবে বলতে পারেন: পনেরোই আগস্ট, উনিশশো পঁচাশি।",
+      "help": "দিন, মাস ও বছর তিনটিই বলুন।",
+      "expectedAnswer": "A real calendar date in the past: day, month and four-digit year.",
+      "extraction": {
+        "instructions": "'value' is the date as DD/MM/YYYY using ASCII digits (convert spoken numbers, month names and Indian-language numerals (Devanagari, Gujarati, Bengali, Kannada)). If the day, month or year is missing or unclear, report unclear; never guess a part of the date.",
+        "examples": [
+          {
+            "said": "पंद्रह अगस्त उन्नीस सौ पचासी",
+            "value": "15/08/1985"
+          },
+          {
+            "said": "3rd March 1999",
+            "value": "03/03/1999"
+          }
+        ],
+        "edgeCases": [
+          "A two-digit year such as 85 means 1985 for an adult applicant; if that is ambiguous, report unclear.",
+          "'Fifteen eight eighty five' is day 15, month 8, year 1985.",
+          "Dates in the future are not valid; report unclear."
+        ]
+      },
+      "convert": "normalize",
+      "required": true,
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "father_name",
+      "htmlId": "f-father_name",
+      "type": "person_name",
+      "section": "Part A · Applicant's details",
+      "label": "পিতা / স্বামীর নাম",
+      "question": "এবার বলুন, আপনার পিতা বা স্বামীর পুরো নাম কী?",
+      "help": "পিতার নাম, অথবা বিবাহিত হলে স্বামীর নাম।",
+      "expectedAnswer": "A person's name: first name, optional middle name, and surname, as the person would say it.",
+      "extraction": {
+        "instructions": "Keep only the name; drop filler such as 'my name is'. Keep every part in the order spoken. 'value' is the name written in the applicant's language script. 'formValue' is the same name transliterated sound by sound into the form language script, keeping every syllable. Never translate the meaning of a name and never invent text.",
+        "examples": [
+          {
+            "said": "मेरे पिता जी का नाम सुरेश कुमार शर्मा है",
+            "value": "सुरेश कुमार शर्मा"
+          }
+        ],
+        "edgeCases": [
+          "Titles such as Shri, Smt, Kumari, Mr or Mrs are not part of the name; drop them.",
+          "If the person spells the name letter by letter, join the letters into one name.",
+          "If the answer contains no name (for example 'I do not know'), report unclear."
+        ]
+      },
+      "convert": "transliterate",
+      "required": true,
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "gender",
+      "htmlId": "f-gender",
+      "type": "choice",
+      "section": "Part A · Applicant's details",
+      "label": "লিঙ্গ",
+      "question": "আপনার লিঙ্গ কী? পুরুষ, মহিলা নাকি অন্য?",
+      "help": "পুরুষ, মহিলা বা অন্য — এর একটি বলুন।",
+      "expectedAnswer": "One of the listed options.",
+      "extraction": {
+        "instructions": "Set 'optionId' to the id of the one option the person chose, in any language. If none or several are chosen, report unclear.",
+        "examples": [
+          {
+            "said": "महिला",
+            "value": "female"
+          }
+        ],
+        "edgeCases": [
+          "'Man', 'boy' and 'purush' mean male; 'woman', 'lady' and 'stri' mean female."
+        ]
+      },
+      "convert": "map",
+      "options": [
+        {
+          "id": "male",
+          "label": "পুরুষ"
+        },
+        {
+          "id": "female",
+          "label": "মহিলা"
+        },
+        {
+          "id": "other",
+          "label": "অন্য"
+        }
+      ],
+      "required": true,
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "mobile",
+      "htmlId": "f-mobile",
+      "type": "mobile",
+      "section": "Part A · Applicant's details",
+      "label": "মোবাইল নম্বর",
+      "question": "আপনার মোবাইল নম্বর কত? একটি একটি করে অঙ্ক ধীরে বলুন।",
+      "help": "দশটি অঙ্কই বলুন।",
+      "expectedAnswer": "A ten-digit Indian mobile number starting with 6, 7, 8 or 9.",
+      "extraction": {
+        "instructions": "'digits' is the number as ASCII digits with no spaces. Convert spoken digit words and Indian-language numerals (Devanagari, Gujarati, Bengali, Kannada). Expand 'double five' to 55 and 'triple seven' to 777. Drop a leading +91 or 0. Never add, drop or guess a digit.",
+        "examples": [
+          {
+            "said": "नौ आठ सात छह पांच चार तीन दो एक शून्य",
+            "value": "9876543210"
+          },
+          {
+            "said": "plus nine one, nine double eight, one two three four five six",
+            "value": "9888123456"
+          }
+        ],
+        "edgeCases": [
+          "If fewer or more than ten digits were said, return exactly what was heard; the checker will reject it."
+        ]
+      },
+      "convert": "normalize",
+      "required": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "aadhaar",
+      "htmlId": "f-aadhaar",
+      "type": "aadhaar",
+      "section": "Part A · Applicant's details",
+      "label": "আধার নম্বর",
+      "question": "অনুগ্রহ করে আপনার বারো অঙ্কের আধার নম্বর বলুন। চার চার অঙ্ক করে বলতে পারেন।",
+      "help": "বারো অঙ্ক, চার চারের দলে।",
+      "expectedAnswer": "A twelve-digit Aadhaar number.",
+      "extraction": {
+        "instructions": "'digits' is the number as 12 ASCII digits with no spaces. Convert spoken digit words and Indian-language numerals (Devanagari, Gujarati, Bengali, Kannada). Never add, drop or guess a digit; if you are unsure of any digit, report unclear.",
+        "examples": [
+          {
+            "said": "चार आठ दो एक, नौ शून्य तीन सात, पांच पांच एक छह",
+            "value": "482190375516"
+          }
+        ],
+        "edgeCases": [
+          "Groups of four may be separated by pauses or the word 'then'; join them in order."
+        ]
+      },
+      "convert": "normalize",
+      "required": true,
+      "fromCard": true,
+      "sensitive": true,
+      "mask": true
+    },
+    {
+      "id": "address",
+      "htmlId": "f-address",
+      "type": "address",
+      "section": "Part B · Address",
+      "label": "বর্তমান ঠিকানা",
+      "question": "আপনি এখন কোথায় থাকেন? বাড়ির নম্বর, সোসাইটি বা রাস্তা এবং এলাকা সহ পুরো ঠিকানা বলুন।",
+      "help": "বাড়ির নম্বর, সোসাইটি, এলাকা। আপনি জেলা ও পিন কোডও বলতে পারেন।",
+      "expectedAnswer": "A street address: house or flat number, society or street, and locality. The district and PIN code have their own boxes.",
+      "extraction": {
+        "instructions": "Keep the address as spoken; drop filler such as 'I live at'. 'value' is the address in the applicant's language script. 'formValue' is the same address transliterated sound by sound into the form language script. Keep numbers as digits. Address words (Nagar, Society, Chowk, Road, Near, Opposite) are transliterated, never translated. Keep the city or village in the address. Leave out the PIN code and any 'district ...' phrase; they have their own boxes.",
+        "examples": [
+          {
+            "said": "बारह गांधी नगर सोसायटी नवरंगपुरा",
+            "value": "12, गांधी नगर सोसायटी, नवरंगपुरा"
+          }
+        ],
+        "edgeCases": [
+          "If only a city or village is given with no street or area, still accept it.",
+          "Read-outs like 'near the temple' are part of the address."
+        ]
+      },
+      "convert": "transliterate",
+      "required": true,
+      "alsoFills": [
+        "district",
+        "pin"
+      ],
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "district",
+      "htmlId": "f-district",
+      "type": "text",
+      "section": "Part B · Address",
+      "label": "জেলা",
+      "question": "আপনি কোন জেলায় থাকেন?",
+      "help": "আপনার জেলার নাম বলুন।",
+      "expectedAnswer": "The name of an Indian district.",
+      "extraction": {
+        "instructions": "'value' is the district name in the applicant's language script, 'formValue' the same name transliterated sound by sound into the form language script. Never translate it. If they name an area, village or city instead of a district, give the district it lies in when you are sure (it is read back for them to confirm). If you are not sure, use needs_clarification and ask for the district.",
+        "examples": [
+          {
+            "said": "अहमदाबाद",
+            "value": "अहमदाबाद"
+          }
+        ],
+        "edgeCases": [
+          "Drop filler such as 'my district is' or 'district'."
+        ]
+      },
+      "convert": "transliterate",
+      "required": true,
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "pin",
+      "htmlId": "f-pin",
+      "type": "pin",
+      "section": "Part B · Address",
+      "label": "পিন কোড",
+      "question": "আপনার পিন কোড কত?",
+      "help": "ছয় অঙ্কের পিন কোড।",
+      "expectedAnswer": "A six-digit Indian postal PIN code.",
+      "extraction": {
+        "instructions": "'digits' is the PIN as six ASCII digits with no spaces. Convert spoken digit words and numerals. Never add, drop or guess a digit.",
+        "examples": [
+          {
+            "said": "तीन आठ शून्य शून्य शून्य नौ",
+            "value": "380009"
+          }
+        ],
+        "edgeCases": [
+          "If the person says it in groups, such as 'three eight zero, zero zero nine', join the groups."
+        ]
+      },
+      "convert": "normalize",
+      "required": true,
+      "fromCard": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "years",
+      "htmlId": "f-years",
+      "type": "text",
+      "section": "Part C · Details of request",
+      "label": "এই ঠিকানায় বসবাস (বছর)",
+      "question": "আপনি এই ঠিকানায় কত বছর ধরে আছেন?",
+      "help": "বছরের সংখ্যা বলুন।",
+      "expectedAnswer": "A whole number of years.",
+      "extraction": {
+        "instructions": "'value' is the number of years followed by the word for years in the applicant's language, for example '12 वर्ष' or '12 years'. 'formValue' is the same, using the word for years in the form language. Use ASCII digits.",
+        "examples": [
+          {
+            "said": "बारह साल",
+            "value": "12 वर्ष"
+          }
+        ],
+        "edgeCases": [
+          "'Since birth' or 'janm se' is not a number of years; report unclear."
+        ]
+      },
+      "convert": "translate",
+      "required": true,
+      "sensitive": false,
+      "mask": false
+    },
+    {
+      "id": "purpose",
+      "htmlId": "f-purpose",
+      "type": "choice",
+      "section": "Part C · Details of request",
+      "label": "সনদের উদ্দেশ্য",
+      "question": "এই সনদটি আপনার কীসের জন্য দরকার? শিক্ষা, চাকরি, নাকি অন্য কিছু?",
+      "help": "শিক্ষা, চাকরি বা অন্য।",
+      "expectedAnswer": "One of the listed options.",
+      "extraction": {
+        "instructions": "Set 'optionId' to the id of the one option that fits the stated purpose. If none or several fit, report unclear.",
+        "examples": [
+          {
+            "said": "बच्चे के एडमिशन के लिए",
+            "value": "education"
+          }
+        ],
+        "edgeCases": [
+          "Admission, school, college and scholarship are 'education'. Anything not clearly education or a job is 'other'."
+        ]
+      },
+      "convert": "map",
+      "options": [
+        {
+          "id": "education",
+          "label": "শিক্ষা"
+        },
+        {
+          "id": "job",
+          "label": "চাকরি"
+        },
+        {
+          "id": "other",
+          "label": "অন্য"
+        }
+      ],
+      "required": true,
+      "sensitive": false,
+      "mask": false
+    }
+  ]
+}

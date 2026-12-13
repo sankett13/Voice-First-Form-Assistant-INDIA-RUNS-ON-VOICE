@@ -21,10 +21,21 @@
   --color-brick: #a3301f;
   --color-brick-deep: #7f2315;
   --color-brick-soft: #f6ddd6;
+
+  /* Landing page */
+  --color-canvas: #fcfcfb;
+  --color-night: #10121c;
+  --color-night-soft: #1a1d2b;
+  --color-indigo: #3a43c2;
+  --color-indigo-deep: #2a3199;
+  --color-indigo-soft: #eceefd;
+  --color-muted: #646675;
+  --color-hairline: #e8e7e3;
+  --font-display: "Lora", "Noto Sans Devanagari", "Noto Sans Gujarati", "Noto Sans Bengali", "Noto Sans Kannada", serif;
 }
 
 @theme inline {
-  --font-sans: "Noto Sans", "Noto Sans Gujarati", sans-serif;
+  --font-sans: "Poppins", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Gujarati", "Noto Sans Bengali", "Noto Sans Kannada", sans-serif;
 }
 
 /* The output is a paper form, so keep a light theme on screen and in print. */
@@ -33,7 +44,7 @@
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-canvas);
   color: var(--color-ink);
   font-size: 1.0625rem;
   line-height: 1.55;
@@ -179,6 +190,69 @@ body {
 .spin {
   animation: spin 0.8s linear infinite;
 }
+/* The page loader's ring: hidden for half a second, so quick waits show nothing. */
+.page-loader-ring {
+  opacity: 0;
+  animation:
+    loader-show 0.3s ease-out 0.5s forwards,
+    spin 0.9s linear infinite;
+}
+@keyframes loader-show {
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * Moving between pages (React <ViewTransition>, see components/page-transition.tsx).
+ * The old page leaves quickly; the new one waits for it, then fades in with a small rise.
+ * The header is its own layer and does not animate, so it stays put.
+ */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page-out) {
+  animation: 140ms ease-in both page-fade reverse;
+}
+::view-transition-new(.page-in) {
+  animation:
+    260ms ease-out 110ms both page-fade,
+    420ms cubic-bezier(0.2, 0.7, 0.2, 1) 110ms both page-rise;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes page-rise {
+  from {
+    translate: 0 10px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -188,6 +262,213 @@ body {
   .mic-ring,
   .wave-bar,
   .spin {
+    animation: none;
+  }
+  .page-loader-ring {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ---------- Landing page ---------- */
+html {
+  scroll-behavior: smooth;
+}
+.tricolour {
+  height: 3px;
+  background: linear-gradient(90deg, #e8892b 0 33.33%, #ffffff 33.33% 66.66%, #1f8a4c 66.66%);
+}
+.hero-wash {
+  background:
+    radial-gradient(60rem 26rem at 50% -8rem, rgb(58 67 194 / 0.12), transparent 70%),
+    radial-gradient(44rem 32rem at 0% 18%, rgb(232 137 43 / 0.2), transparent 70%),
+    radial-gradient(44rem 32rem at 100% 55%, rgb(31 138 76 / 0.15), transparent 70%);
+  background-color: var(--color-canvas);
+}
+/* A jaali (lattice) of eight-pointed stars, drawn as a faint line pattern. */
+.jaali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='%233a43c2' stroke-width='1'%3E%3Cpath d='M28 6l5.5 12.5L46 24l-12.5 5.5L28 42l-5.5-12.5L10 24l12.5-5.5z'/%3E%3Cpath d='M0 0l6 6M56 0l-6 6M0 56l6-6M56 56l-6-6'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  opacity: 0.1;
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 25%, #000, transparent 75%);
+}
+.jaali-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Cpath d='M28 6l5.5 12.5L46 24l-12.5 5.5L28 42l-5.5-12.5L10 24l12.5-5.5z'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  opacity: 0.03;
+  mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000, transparent 75%);
+}
+/* Flipping headline: every slide shares one grid cell, so the block keeps the height of the tallest language. */
+.roll-stage {
+  display: grid;
+  perspective: 1000px;
+}
+.roll-slide {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  backface-visibility: hidden;
+  transform-origin: 50% 50%;
+}
+.roll-slide[data-state="in"] {
+  visibility: visible;
+  animation: flip-in 0.8s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+.roll-slide[data-state="out"] {
+  visibility: visible;
+  animation: flip-out 0.4s cubic-bezier(0.55, 0, 0.8, 0.4) both;
+}
+@keyframes flip-out {
+  from {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: rotateX(-90deg);
+    opacity: 0;
+  }
+}
+@keyframes flip-in {
+  0%,
+  50% {
+    transform: rotateX(90deg);
+    opacity: 0;
+  }
+  50.01% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-slide[data-state="in"] {
+    animation: flip-fade 0.4s ease both;
+  }
+  .roll-slide[data-state="out"] {
+    visibility: hidden;
+    animation: none;
+  }
+  @keyframes flip-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal[data-in="true"] {
+  opacity: 1;
+  transform: none;
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 3px;
+  vertical-align: -0.1em;
+  background: var(--color-indigo);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.mic-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--color-indigo);
+  opacity: 0;
+  animation: halo 2.6s ease-out infinite;
+}
+.mic-halo:nth-child(2) {
+  animation-delay: 1.3s;
+}
+@keyframes halo {
+  from {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.eq-bar {
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-indigo);
+  animation: eq 1s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes eq {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: var(--h, 22px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .caret,
+  .mic-halo,
+  .eq-bar {
+    animation: none;
+  }
+}
+
+/* Filling screen */
+.fill-in {
+  animation: fill-in 0.7s ease-out;
+}
+@keyframes fill-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    background: rgb(58 67 194 / 0.18);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    background: transparent;
+  }
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill-in {
     animation: none;
   }
 }

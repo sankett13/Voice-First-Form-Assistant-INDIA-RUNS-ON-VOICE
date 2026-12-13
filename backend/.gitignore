@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.env
+# Generated question audio is committed on purpose (so TTS runs once). Nothing here is user data.
