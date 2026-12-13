@@ -538,12 +538,12 @@ describe("saying an Aadhaar number", () => {
 });
 
 describe("the first screen", () => {
-  it("asks for the language in Hindi, English and Gujarati, then listens", async () => {
+  it("asks for the language in Hindi, English, Gujarati and Kannada, then listens", async () => {
     ctx = makeApp();
     const id = await newSession(ctx);
     const greeted = turn(await request(ctx.app).post(`/api/sessions/${id}/rewind`).send({ step: "language" }).expect(200));
     expect(greeted.snapshot.stage).toBe("language_detect");
-    expect(greeted.speech.map((item) => item.audio?.url)).toEqual(["hi", "en", "gu"].map((lang) => `/audio/_system/${lang}/sayLanguage.mp3`));
+    expect(greeted.speech.map((item) => item.audio?.url)).toEqual(["hi", "en", "gu", "kn"].map((lang) => `/audio/_system/${lang}/sayLanguage.mp3`));
     expect(greeted.listen).toBe(true);
   });
 });
@@ -848,6 +848,31 @@ describe("filling from a card photo", () => {
     try {
       const spoken = turn(await request(ctx!.app).post(`/api/sessions/${id}/answer`).attach("audio", Buffer.from("Rahool Pattel"), { filename: "a.webm", contentType: "audio/webm" }).expect(200));
       expect(spoken.snapshot.pending?.answers.last_name.user).toBe("Patel");
+    } finally {
+      interpreter.interpret = interpret;
+    }
+  });
+
+  it("re-divides a spoken name between the boxes with the document's spelling", async () => {
+    const { id } = await upload();
+    const interpret = interpreter.interpret;
+    const reply = (first: string, middle: string, last: string) => async () => ({
+      intent: "answer" as const,
+      readings: [reading("first_name", text(first)), reading("middle_name", text(middle)), reading("last_name", text(last))],
+      confidence: 1,
+      clarification: null,
+    });
+    const say = async (words: string) =>
+      turn(await request(ctx!.app).post(`/api/sessions/${id}/answer`).attach("audio", Buffer.from(words), { filename: "a.webm", contentType: "audio/webm" }).expect(200));
+    try {
+      await post(id, "goto", { fieldId: "first_name" });
+      await answerWith(id, [reading("first_name", text("Mohammed")), reading("middle_name", text("Sahal Sarfraznawaz")), reading("last_name", text("Shaikh"))]);
+      await post(id, "confirm", { text: "yes" });
+
+      await post(id, "goto", { fieldId: "first_name" });
+      interpreter.interpret = reply("Med Sahal", "Sarfaraz Nawaz", "Sheikh");
+      const spoken = await say("It's Muhammad, M-E-D, Sahal. Sarfaraz Nawaz. Sheikh");
+      expect(spoken.snapshot.pending?.answers).toMatchObject({ first_name: { user: "Mohammed Sahal" }, middle_name: { user: "Sarfraznawaz" }, last_name: { user: "Shaikh" } });
     } finally {
       interpreter.interpret = interpret;
     }

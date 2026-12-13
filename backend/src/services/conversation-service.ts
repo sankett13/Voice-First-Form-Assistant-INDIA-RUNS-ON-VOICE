@@ -13,7 +13,7 @@ import { parseFormChoice, parseLanguageName } from "../domain/choices";
 import type { FormRegistry } from "../domain/form-registry";
 import type { FieldDefinition, FormVariant } from "../domain/form-schema";
 import { detectLanguage, LANGUAGES, type Lang } from "../domain/languages";
-import { isSpelledOut, keepSpelling } from "../domain/spelling";
+import { keepNames } from "../domain/spelling";
 import { numberPrompt, promptText, readback, speakValue } from "../domain/prompts";
 import type { Answer, AskUnit, Session, Stage } from "../domain/session";
 import { parseYesNo } from "../domain/yes-no";
@@ -87,7 +87,7 @@ const AADHAAR_DIGITS = 12;
 const NUMBER_LENGTH: Partial<Record<FieldDefinition["type"], number>> = { mobile: 10, aadhaar: AADHAAR_DIGITS, pin: 6 };
 
 /** The languages the first screen asks in. The applicant may answer in any of the six. */
-const GREETING_LANGUAGES: Lang[] = ["hi", "en", "gu"];
+const GREETING_LANGUAGES: Lang[] = ["hi", "en", "gu", "kn"];
 
 const SKIP_WORDS = [
   "skip", "skip it", "skip this",
@@ -320,7 +320,7 @@ export class ConversationService {
     if (digits) return this.answerAadhaar(session, digits, heard);
     let checked = usable ? this.checkReply(session, unit, turn.readings) : null;
     // Speech-to-text does not decide how a name already on the form is spelled.
-    if (checked && heard.transcript !== null && !isSpelledOut(heard.text)) checked = this.keepNameSpellings(session, unit, checked);
+    if (checked && heard.transcript !== null) checked = this.keepNameSpellings(session, unit, checked, heard.text);
     // Say why, when the model has a reason or a reply to the applicant's own question.
     const explanation = !checked && !usable ? shortReply(turn.clarification) : null;
     if (explanation) return this.explain(session, explanation, heard.transcript);
@@ -751,11 +751,11 @@ export class ConversationService {
     return Object.keys(changed).length && complete ? merged : null;
   }
 
-  private keepNameSpellings(session: Session, unit: AskUnit, answers: Record<string, Answer>): Record<string, Answer> {
+  private keepNameSpellings(session: Session, unit: AskUnit, answers: Record<string, Answer>, said: string): Record<string, Answer> {
     const { user } = this.variants(session);
     const isName = (fieldId: string) => fieldOf(user, fieldId).type === "person_name";
-    const known = Object.entries(valuesInHand(session, unit)).flatMap(([fieldId, answer]) => (isName(fieldId) ? [answer] : []));
-    return Object.fromEntries(Object.entries(answers).map(([fieldId, answer]) => [fieldId, isName(fieldId) ? keepSpelling(answer, known) : answer]));
+    const names = (all: Record<string, Answer>) => Object.fromEntries(Object.entries(all).filter(([fieldId]) => isName(fieldId)));
+    return { ...answers, ...keepNames(unit.fieldIds, names(answers), names(valuesInHand(session, unit)), said) };
   }
 
   private async failTurn(session: Session, lang: Lang, transcript: string | null): Promise<TurnResult> {

@@ -18,6 +18,7 @@ import { useVoiceStore } from "@/stores/voice.store";
 /** "Say your language" in each language, so anyone can tell what is being asked. */
 const SAY_YOUR_LANGUAGE: [Lang, string][] = [
   ["hi", "अपनी भाषा का नाम बोलिए।"],
+  ["en", "Say your language."],
   ["gu", "તમારી ભાષાનું નામ બોલો."],
   ["mr", "तुमच्या भाषेचे नाव सांगा."],
   ["bn", "আপনার ভাষার নাম বলুন।"],
@@ -81,6 +82,7 @@ export function LanguagePage() {
   const voiceError = useVoiceStore((state) => state.error);
   const supported = useVoiceStore((state) => state.supported);
   const finish = useVoiceStore((state) => state.finish);
+  const saying = useVoiceStore((state) => state.saying);
 
   if (!session) return <PageLoader />;
 
@@ -88,6 +90,9 @@ export function LanguagePage() {
   const detected: Lang = (confirming && session.candidateLang) || "en";
   const ui = STRINGS[detected];
   const voiceReady = capabilities.stt && supported !== false;
+  // The greeting asks in one language after another; the heading follows the one being heard,
+  // and shows Hindi, the first one asked, while nothing is playing.
+  const [headingLang, heading] = SAY_YOUR_LANGUAGE.find(([lang]) => lang === saying?.lang) ?? SAY_YOUR_LANGUAGE[0];
   const micError = voiceError ? (ui.micErrors[voiceError] ?? ui.micErrors.unknown) : null;
   const onMic = status === "listening" || status === "starting" ? finish : listen;
 
@@ -117,10 +122,12 @@ export function LanguagePage() {
         ) : (
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo">Step 1 / 4 · Your language</p>
-            <h1 className="mt-2 font-display text-4xl leading-[1.15] sm:text-5xl">{voiceReady ? "Say your language." : "Pick your language."}</h1>
+            <h1 lang={voiceReady ? headingLang : "en"} className="mt-2 font-display text-4xl leading-[1.15] sm:text-5xl">
+              {voiceReady ? heading : "Pick your language."}
+            </h1>
             {voiceReady ? (
               <p className="mt-2 text-base text-muted">
-                {SAY_YOUR_LANGUAGE.map(([lang, text], index) => (
+                {SAY_YOUR_LANGUAGE.filter(([lang]) => lang !== headingLang).map(([lang, text], index) => (
                   <span key={lang}>
                     {index > 0 && <span className="text-hairline"> · </span>}
                     <span lang={lang}>{text}</span>

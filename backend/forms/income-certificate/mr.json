@@ -48,7 +48,8 @@
         ],
         "edgeCases": [
           "Titles such as Shri, Smt, Kumari, Mr or Mrs are not part of the name; drop them.",
-          "If the person spells the name letter by letter, join the letters into one name.",
+          "If the person spells the whole name letter by letter, join the letters into one name.",
+          "Letters that cover only part of a name just said (for example 'Muhammad, M-E-D') show how that part is spelled: apply them inside that name. Never replace the name with only those letters.",
           "If the answer contains no name (for example 'I do not know'), report unclear."
         ]
       },
@@ -110,7 +111,8 @@
         ],
         "edgeCases": [
           "Titles such as Shri, Smt, Kumari, Mr or Mrs are not part of the name; drop them.",
-          "If the person spells the name letter by letter, join the letters into one name.",
+          "If the person spells the whole name letter by letter, join the letters into one name.",
+          "Letters that cover only part of a name just said (for example 'Muhammad, M-E-D') show how that part is spelled: apply them inside that name. Never replace the name with only those letters.",
           "If the answer contains no name (for example 'I do not know'), report unclear."
         ]
       },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSpelledOut, keepSpelling, soundKey } from "../src/domain/spelling";
+import { keepNames, keepSpelling, soundKey } from "../src/domain/spelling";
 
 const name = (user: string, form = user) => ({ user, form });
 
@@ -22,9 +22,41 @@ describe("keeping a name's spelling", () => {
     }
     expect(soundKey("शेख़")).toBe(soundKey("शेख"));
   });
+});
 
-  it("notices a name spelled out letter by letter", () => {
-    expect(isSpelledOut("Sheikh, S H E I K H")).toBe(true);
-    expect(isSpelledOut("my name is Arif Shaikh")).toBe(false);
+describe("editing a name read from a document", () => {
+  const order = ["first_name", "middle_name", "last_name"];
+  const boxes = (first: string, middle: string, last: string) => ({ first_name: name(first), middle_name: name(middle), last_name: name(last) });
+  const card = boxes("Mohammed", "Sahal Sarfraznawaz", "Shaikh");
+  const wanted = boxes("Mohammed Sahal", "Sarfraznawaz", "Shaikh");
+
+  it("moves words between the boxes without changing their spelling", () => {
+    for (const reply of [
+      boxes("Muhammad Sahal", "Sarfaraz Nawaz", "Sheikh"),
+      boxes("Mohammad Sahel", "Sarfraj Nawaz", "Sheikh"),
+      boxes("Mohamed Sahal", "Sarfraz Nawaz", "Shaik"),
+    ]) {
+      expect(keepNames(order, reply, card, "my first name is Mohammed Sahal")).toEqual(wanted);
+    }
+  });
+
+  it("keeps the spelling when the same boxes are said again", () => {
+    expect(keepNames(order, boxes("Muhammad Sahal", "Sarfaraz Nawaz", "Sheikh"), wanted, "Muhammad Sahal Sarfaraz Nawaz Sheikh")).toEqual(wanted);
+  });
+
+  it("uses a few spelled letters as part of the name, not as the whole name", () => {
+    for (const first of ["Med Sahal", "Muhammad Sahal", "Muhammed Sahal"]) {
+      const reply = boxes(first, "Sarfraznawaz", "Shaikh");
+      expect(keepNames(order, reply, card, "it's Muhammad, M-E-D, Sahal")).toEqual(wanted);
+    }
+  });
+
+  it("changes only the spelled part of a name that is not on the document", () => {
+    expect(keepNames(["first_name"], { first_name: name("Med") }, {}, "Muhammad, M E D")).toEqual({ first_name: name("Muhammed") });
+  });
+
+  it("takes a name that is spelled in full, and keeps the others", () => {
+    const reply = boxes("Muhammad", "Sahal Sarfraznawaz", "Sheikh");
+    expect(keepNames(order, reply, card, "Sheikh, S H E I K H")).toEqual(boxes("Mohammed", "Sahal Sarfraznawaz", "Sheikh"));
   });
 });

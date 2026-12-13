@@ -13,6 +13,8 @@ export type VoiceError = RecordError | "network";
 
 interface VoiceState {
   status: VoiceStatus;
+  /** The speech being heard right now, so a screen can show it in the same language. */
+  saying: SpeechItem | null;
   /** What the applicant said, as the speech service heard it. */
   transcript: string;
   error: VoiceError | null;
@@ -54,6 +56,8 @@ export const useVoiceStore = create<VoiceState>()((set, get) => {
     stopPlayback();
   }
 
+  const show = (saying: SpeechItem | null) => set({ saying });
+
   /** What a finished recording means for the screen. */
   function settle(mine: number, result: RecordResult): Blob | null {
     if (mine !== turn) return null; // a newer turn took over
@@ -68,6 +72,7 @@ export const useVoiceStore = create<VoiceState>()((set, get) => {
 
   return {
     status: "idle",
+    saying: null,
     transcript: "",
     error: null,
     supported: null,
@@ -90,7 +95,7 @@ export const useVoiceStore = create<VoiceState>()((set, get) => {
       set({ error: null });
       if (!items.some((item) => item.audio)) return set({ status: "idle" });
       set({ status: "speaking" });
-      await playSpeech(items);
+      await playSpeech(items, show);
       if (mine === turn) set({ status: "idle" });
     },
 
@@ -125,7 +130,7 @@ export const useVoiceStore = create<VoiceState>()((set, get) => {
         },
       });
       recording = current;
-      const played = playSpeech(items).then(() => {
+      const played = playSpeech(items, show).then(() => {
         if (mine !== turn || interrupted) return;
         asked = true;
         current.promptEnded();

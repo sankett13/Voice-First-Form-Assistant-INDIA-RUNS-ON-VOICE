@@ -7,6 +7,8 @@ const SILENT_WAV = "data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAE
 
 let player: HTMLAudioElement | null = null;
 let playId = 0;
+/** Told which item is being heard, and null once nothing is. */
+let report: ((item: SpeechItem | null) => void) | undefined;
 
 function getPlayer(): HTMLAudioElement {
   player ??= new Audio();
@@ -23,9 +25,11 @@ export function primePlayback(): void {
 export function stopPlayback(): void {
   playId += 1;
   if (player) {
-    player.onended = player.onerror = null;
+    player.onplaying = player.onended = player.onerror = null;
     player.pause();
   }
+  report?.(null);
+  report = undefined;
 }
 
 export function sourceOf(item: SpeechItem): string | null {
@@ -40,8 +44,9 @@ export function sourceOf(item: SpeechItem): string | null {
  * Plays the items in order, then resolves. An item with no audio, a missing file or blocked
  * autoplay never stops the flow: that item is skipped and its text stays on screen.
  */
-export function playSpeech(items: SpeechItem[]): Promise<void> {
+export function playSpeech(items: SpeechItem[], onItem?: (item: SpeechItem | null) => void): Promise<void> {
   stopPlayback();
+  report = onItem;
   const mine = playId;
   const audio = getPlayer();
 
@@ -49,7 +54,11 @@ export function playSpeech(items: SpeechItem[]): Promise<void> {
     const next = (index: number) => {
       if (mine !== playId) return resolve();
       const source = items[index] ? sourceOf(items[index]) : null;
-      if (index >= items.length) return resolve();
+      if (index >= items.length) {
+        audio.onplaying = null;
+        report?.(null);
+        return resolve();
+      }
       if (!source) return next(index + 1);
 
       // A missing file fires both onerror and a rejected play(); only advance once.
@@ -59,6 +68,7 @@ export function playSpeech(items: SpeechItem[]): Promise<void> {
         advanced = true;
         next(index + 1);
       };
+      audio.onplaying = () => report?.(items[index]);
       audio.onended = skip;
       audio.onerror = skip;
       audio.src = source;
